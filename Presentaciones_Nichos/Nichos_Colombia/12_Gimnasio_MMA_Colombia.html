@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warriors Academy Colombia: Ecosistema Digital para MMA — Gnosis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { 
+            --primary: #E11D48; /* Crimson / Red MMA Style */
+            --primary-dark: #BE123C; 
+            --accent: #F97316; /* Orange energy */
+            --dark: #09090B; 
+            --ink: #18181B; 
+            --mute: #71717A; 
+            --card: #141417; 
+            --glass: rgba(255,255,255,0.03); 
+            --sans: 'Inter', sans-serif; 
+            --display: 'Oswald', sans-serif;
+            --ease: cubic-bezier(0.22,1,0.36,1); 
+            --radius: 12px; 
+        }
+        * { margin:0; padding:0; box-sizing:border-box; } 
+        html { scroll-behavior:smooth; } 
+        body { font-family:var(--sans); color:#E4E4E7; background:var(--dark); -webkit-font-smoothing:antialiased; overflow-x:hidden; } 
+        .wrap { max-width:1200px; margin:0 auto; padding:0 clamp(20px,5vw,60px); }
+        
+        /* ═══ HERO ═══ */
+        .hero { min-height:100vh; display:flex; align-items:center; position:relative; overflow:hidden; }
+        .hero::before { content:''; position:absolute; top:-20%; right:-10%; width:800px; height:800px; background:radial-gradient(circle, var(--primary) 0%, transparent 70%); opacity:0.1; filter:blur(100px); }
+        .hero-inner { position:relative; z-index:2; padding:clamp(80px,12vh,140px) 0; }
+        .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(225,29,72,0.1); border:1px solid rgba(225,29,72,0.3); border-radius:100px; padding:8px 18px; font-size:0.7rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--primary); margin-bottom:30px; font-weight:700; }
+        .hero h1 { font-family:var(--display); font-size:clamp(3rem,8vw,6rem); font-weight:700; color:#fff; line-height:0.95; max-width:850px; margin-bottom:25px; text-transform:uppercase; font-style: italic; }
+        .hero h1 span { color:var(--primary); text-shadow: 0 0 30px rgba(225,29,72,0.3); }
+        .hero-sub { font-size:clamp(1.1rem,2vw,1.3rem); color:#A1A1AA; max-width:550px; line-height:1.6; margin-bottom:40px; }
+        .hero-cta { display:inline-flex; align-items:center; gap:12px; background:var(--primary); color:#fff; padding:18px 40px; border-radius:4px; text-decoration:none; font-size:0.9rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; transition:all 0.3s var(--ease); box-shadow:0 10px 40px rgba(225,29,72,0.3); border:none; cursor:pointer; }
+        .hero-cta:hover { transform: scale(1.05) rotate(-1deg); background: #fff; color: var(--primary); }
+        
+        /* ═══ SECTIONS ═══ */
+        .section { padding:clamp(80px,12vw,160px) 0; }
+        .section-label { font-size:0.75rem; letter-spacing:4px; text-transform:uppercase; color:var(--primary); font-weight:800; margin-bottom:15px; display:block; }
+        .section-title { font-family:var(--display); font-size:clamp(2.5rem,5vw,4rem); font-weight:700; color:#fff; line-height:1; margin-bottom:25px; text-transform:uppercase; }
+        .section-desc { font-size:1.1rem; color:#A1A1AA; max-width:650px; line-height:1.7; margin-bottom:60px; }
+
+        /* ═══ BENTO ═══ */
+        .bento { display:grid; grid-template-columns:repeat(12,1fr); gap:20px; }
+        .bento-card { background:var(--card); border-radius:var(--radius); padding:40px; position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.05); transition:all 0.4s var(--ease); }
+        .bento-card:hover { border-color:var(--primary); transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+        .bento-card.span-8 { grid-column:span 8; } .bento-card.span-4 { grid-column:span 4; } .bento-card.span-6 { grid-column:span 6; }
+        .bento-icon { width:56px; height:56px; background:rgba(225,29,72,0.1); color:var(--primary); border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:25px; }
+        .bento-card h3 { font-family:var(--display); font-size:1.8rem; font-weight:600; text-transform:uppercase; margin-bottom:15px; color:#fff; }
+        .bento-card p { font-size:1rem; line-height:1.6; color:#A1A1AA; }
+        .bento-stat { font-family:var(--display); font-size:5rem; font-weight:800; line-height:1; color:var(--primary); margin-bottom:10px; }
+
+        /* ═══ PRICING ═══ */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 50px; }
+        .price-card { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); padding: 40px 30px; position: relative; transition: all 0.4s var(--ease); overflow: hidden; }
+        .price-card:hover { border-color: var(--primary); transform: translateY(-10px); }
+        .price-card.featured { border: 2px solid var(--primary); background: linear-gradient(180deg, rgba(225,29,72,0.05) 0%, transparent 100%); }
+        .price-tag { position: absolute; top: 20px; right: -35px; background: var(--primary); color: #fff; font-size: 0.7rem; font-weight: 900; padding: 8px 40px; transform: rotate(45deg); text-transform: uppercase; letter-spacing: 1px; }
+        .price-tier { font-family:var(--display); font-size:1.5rem; font-weight:600; text-transform:uppercase; color:var(--primary); margin-bottom:10px; }
+        .price-amount { font-family:var(--display); font-size:2.8rem; font-weight:700; color:#fff; line-height:1; margin-bottom:5px; }
+        .price-amount span { font-size:1rem; font-family:var(--sans); color:var(--mute); font-weight:400; }
+        .price-features { list-style:none; margin:30px 0; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px; }
+        .price-features li { display:flex; align-items:flex-start; gap:12px; font-size:0.95rem; color:#D4D4D8; margin-bottom:12px; }
+        .price-features li i { color:var(--primary); flex-shrink:0; margin-top:3px; }
+        .price-cta { display:block; width:100%; padding:16px; background:rgba(255,255,255,0.05); color:#fff; text-align:center; text-decoration:none; font-weight:800; text-transform:uppercase; letter-spacing:1px; border-radius:4px; transition:0.3s; }
+        .price-cta.primary { background:var(--primary); }
+        .price-cta:hover { background:#fff; color:var(--dark); }
+
+        /* ═══ DEMO ═══ */
+        .demo-section { background: linear-gradient(180deg, var(--dark) 0%, #141417 100%); text-align:center; padding: 100px 0; border-top: 1px solid rgba(255,255,255,0.03); }
+        .demo-btn { background:#fff; color:var(--dark); padding:20px 50px; font-family:var(--display); font-size:1.5rem; text-transform:uppercase; font-style:italic; border-radius:4px; text-decoration:none; display:inline-flex; align-items:center; gap:15px; transition:0.3s; box-shadow:0 0 50px rgba(255,255,255,0.1); }
+        .demo-btn:hover { background:var(--primary); color:#fff; transform:scale(1.05); }
+
+        /* ═══ CTA FINAL ═══ */
+        .cta-final { background:var(--primary); padding:100px 0; text-align:center; position:relative; overflow:hidden; }
+        .cta-final h2 { font-family:var(--display); font-size:clamp(3rem,6vw,5rem); color:#fff; text-transform:uppercase; font-style:italic; margin-bottom:20px; }
+        .btn-wa { background:#fff; color:var(--primary); padding:20px 50px; border-radius:100px; font-weight:900; text-decoration:none; display:inline-flex; align-items:center; gap:12px; font-size:1rem; text-transform:uppercase; transition:0.3s; }
+        .btn-wa:hover { transform:scale(1.1); box-shadow:0 0 50px rgba(0,0,0,0.2); }
+
+        .footer { padding:40px; text-align:center; font-size:0.8rem; color:#52525B; border-top:1px solid rgba(255,255,255,0.03); }
+
+        .reveal { opacity:0; transform:translateY(30px); transition:all 0.8s var(--ease); }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+
+        /* ═══ PRINT OVERRIDES ═══ */
+        @media print {
+            .section { page-break-after: always; padding: 20mm 0; }
+            .hero-cta, .demo-btn, .btn-wa, .price-cta { display:none; }
+            body { background:#fff; color:#000; }
+            .price-card, .bento-card { border:1px solid #ddd; color:#000; }
+            .section-title, .bento-card h3 { color:#000; }
+        }
+    
+        /* ══ ALTA DENSIDAD MÓVIL ══ */
+        @media (max-width: 768px) {
+            .bento-card.span-8,.bento-card.span-6,.bento-card.span-4,.bento-card.span-12 { grid-column: span 12; }
+            .autofac-banner, .admin-banner { flex-direction: column; text-align: center; grid-template-columns: 1fr; }
+            .hero { min-height: auto; }
+            .hero-inner { padding: clamp(50px, 8vh, 80px) 0; }
+            .hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); }
+            .hero-sub { font-size: 0.9rem; }
+            .hero-badge { font-size: 0.6rem; padding: 6px 14px; margin-bottom: 18px; }
+            .section { padding: clamp(36px, 6vw, 70px) 0; }
+            .section-title { font-size: clamp(1.4rem, 5vw, 2.2rem) !important; margin-bottom: 10px; }
+            .section-desc { font-size: 0.88rem; margin-bottom: 28px; }
+            /* Pricing: 2 columnas compactas */
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+                margin-top: 20px !important;
+            }
+            .price-card { padding: 16px 10px !important; }
+            .price-card .price-amount { font-size: 1.5rem !important; }
+            .price-card .price-payment { font-size: 0.62rem; padding-bottom: 10px; margin-bottom: 10px; }
+            .price-features li { font-size: 0.7rem !important; padding: 5px 0 !important; }
+            .price-cta { padding: 10px !important; font-size: 0.72rem !important; }
+            .price-tag { font-size: 0.55rem !important; padding: 4px 10px !important; }
+            /* Monthly: 2 columnas */
+            .monthly-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                margin-top: 20px !important;
+            }
+            .monthly-card { padding: 14px 10px !important; }
+            .monthly-card h4 { font-size: 0.82rem !important; }
+            .monthly-price { font-size: 1.1rem !important; margin-bottom: 10px !important; }
+            .monthly-card li { font-size: 0.65rem !important; }
+            /* Problems: 2 columnas */
+            .problem-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                margin-top: 20px !important;
+            }
+            .problem-card { padding: 16px !important; }
+            .problem-card .num, .problem-card i { font-size: 2rem !important; margin-bottom: 10px !important; }
+            .problem-card h4 { font-size: 0.88rem !important; }
+            .problem-card p { font-size: 0.72rem !important; }
+            /* Bento density */
+            .bento { gap: 10px !important; }
+            .bento-card { padding: 20px !important; }
+            .bento-stat, .stat-huge { font-size: 2.5rem !important; }
+            /* CTA */
+            .cta-section, .cta-final, .final-cta { padding: 40px 16px !important; }
+            .cta-section h2, .cta-final h2, .final-cta h2 { font-size: 1.4rem !important; }
+            .btn-wa, .demo-btn { padding: 14px 24px !important; font-size: 0.8rem !important; }
+        }
+        @media (max-width: 480px) {
+            .pricing-grid, .monthly-grid, .problem-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+            .price-card { padding: 12px 8px !important; }
+            .price-card .price-amount { font-size: 1.3rem !important; }
+            .price-features li { font-size: 0.62rem !important; }
+            .section-title { font-size: clamp(1.2rem, 5vw, 1.8rem) !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <div class="hero-inner wrap">
+            <div class="hero-badge"><i data-lucide="swords" size="14"></i> EXCLUSIVO PARA ACADEMIAS EN COLOMBIA</div>
+            <h1>ENTRENA. VENCE.<br><span>DOMINA LA RED.</span></h1>
+            <p class="hero-sub">Lidera el mercado de artes marciales en Bogotá, Medellín o Cali. Construimos un ecosistema digital de élite que convierte seguidores en guerreros comprometidos.</p>
+            <a href="#solucion" class="hero-cta">Ver el arsenal <i data-lucide="zap" size="18"></i></a>
+        </div>
+    </section>
+
+    <!-- ═══ PROBLEMA ═══ -->
+    <section class="section">
+        <div class="wrap">
+            <span class="section-label reveal">El diagnóstico</span>
+            <h2 class="section-title reveal">Por qué los gimnasios de MMA<br>pierden la pelea digital en Colombia</h2>
+            <div class="bento">
+                <div class="bento-card span-4 reveal">
+                    <div class="bento-icon"><i data-lucide="ghost" size="24"></i></div>
+                    <h3>Leads Fantasma</h3>
+                    <p>Clientes que preguntan por WhatsApp y nunca aparecen. Sin un sistema de reserva con compromiso, tu tiempo se evapora.</p>
+                </div>
+                <div class="bento-card span-4 reveal">
+                    <div class="bento-icon"><i data-lucide="clock-alert" size="24"></i></div>
+                    <h3>Gestión de Caos</h3>
+                    <p>Llevar asistencias y pagos en una libreta o Excel básico mata tu productividad. Necesitas una central de mando digital.</p>
+                </div>
+                <div class="bento-card span-4 reveal">
+                    <div class="bento-icon"><i data-lucide="user-minus" size="24"></i></div>
+                    <h3>Baja Retención</h3>
+                    <p>Si el alumno no siente que pertenece a una comunidad de élite desde el primer clic, se irá al gimnasio más barato.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SOLUCIÓN ═══ -->
+    <section class="section" id="solucion" style="background:rgba(255,255,255,0.02);">
+        <div class="wrap">
+            <span class="section-label reveal">El Sistema Gnosis</span>
+            <h2 class="section-title reveal">Tu academia operando al<br>nivel de la UFC</h2>
+            <div class="bento">
+                <div class="bento-card span-8 reveal">
+                    <div class="bento-stat">100%</div>
+                    <h3>Control Total de Alumnos</h3>
+                    <p>Ecosistema con panel de administración para gestionar disciplinas, horarios dinámicos y portal de miembros. Todo centralizado.</p>
+                </div>
+                <div class="bento-card span-4 reveal" style="background:var(--primary); color:#fff; border:none;">
+                    <h3>Check-in Digital</h3>
+                    <p>Sustituye el papel. Los alumnos reservan su clase desde el celular en segundos.</p>
+                </div>
+                <div class="bento-card span-6 reveal">
+                    <div class="bento-icon"><i data-lucide="credit-card" size="24"></i></div>
+                    <h3>Pagos Automatizados</h3>
+                    <p>Recibe anticipos para clases de prueba o mensualidades. Sin fricción, directo a tu banco.</p>
+                </div>
+                <div class="bento-card span-6 reveal">
+                    <div class="bento-icon"><i data-lucide="trending-up" size="24"></i></div>
+                    <h3>Ingeniería de Ventas</h3>
+                    <p>Landings optimizadas para convertir tráfico de redes sociales en registros reales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ DEMO ═══ -->
+    <section class="demo-section">
+        <div class="wrap">
+            <span class="section-label reveal">Prueba de Campo</span>
+            <h2 class="section-title reveal">Explora la Warriors Academy Demo</h2>
+            <p class="section-desc reveal" style="margin: 0 auto 50px;">Navega por el portal que tus alumnos amarán. Revisa la sincronización en tiempo real.</p>
+            <a href="https://demo-gimnasio-artes-marciales.pages.dev/" target="_blank" class="demo-btn">
+                Entrar al Octágono Digital <i data-lucide="play" size="24"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══ PRECIOS COLOMBIA ═══ -->
+    <section class="section">
+        <div class="wrap">
+            <span class="section-label reveal">Inversión única (COP)</span>
+            <h2 class="section-title reveal">Paquetes Warriors Colombia</h2>
+            
+            <div class="pricing-grid">
+                <!-- BASE -->
+                <div class="price-card reveal">
+                    <div class="price-tier">Guerrero Digital</div>
+                    <div class="price-amount">$945.000 <span>COP</span></div>
+                    <ul class="price-features">
+                        <li><i data-lucide="check" size="16"></i> Landing Page de Alta Conversión</li>
+                        <li><i data-lucide="check" size="16"></i> Horarios de Disciplinas Dinámicos</li>
+                        <li><i data-lucide="check" size="16"></i> Botón de WhatsApp Inteligente</li>
+                        <li><i data-lucide="check" size="16"></i> Hosting Vitalicio (Sin mensualidades)</li>
+                    </ul>
+                    <a href="https://wa.me/5215574834022?text=Me%20interesa%20el%20paquete%20Guerrero%20Digital%20MMA%20Colombia" class="price-cta">Solicitar Arsenal</a>
+                </div>
+                <!-- PRO -->
+                <div class="price-card featured reveal">
+                    <div class="price-tag">Más Vendido</div>
+                    <div class="price-tier">Academia Pro</div>
+                    <div class="price-amount">$1.575.000 <span>COP</span></div>
+                    <ul class="price-features">
+                        <li><i data-lucide="check" size="16"></i> <strong>Todo lo anterior más:</strong></li>
+                        <li><i data-lucide="check" size="16"></i> Panel de Administración de Clases</li>
+                        <li><i data-lucide="check" size="16"></i> Pago de Anticipos Online</li>
+                        <li><i data-lucide="check" size="16"></i> Dominio .com/.co GRATIS 1 año</li>
+                    </ul>
+                    <a href="https://wa.me/5215574834022?text=Me%20interesa%20el%20paquete%20Academia%20Pro%20MMA%20Colombia" class="price-cta primary">Entrenar como Pro</a>
+                </div>
+                <!-- TITANIUM -->
+                <div class="price-card reveal">
+                    <div class="price-tier">Imperio MMA</div>
+                    <div class="price-amount">$3.045.000 <span>COP</span></div>
+                    <ul class="price-features">
+                        <li><i data-lucide="check" size="16"></i> <strong>Ecosistema Completo más:</strong></li>
+                        <li><i data-lucide="check" size="16"></i> Control de Membresías y Vencimientos</li>
+                        <li><i data-lucide="check" size="16"></i> Portal de Miembros Privado</li>
+                        <li><i data-lucide="check" size="16"></i> Soporte VIP Gnosis Colombia</li>
+                    </ul>
+                    <a href="https://wa.me/5215574834022?text=Me%20interesa%20el%20paquete%20Imperio%20MMA%20Colombia" class="price-cta">Construir Imperio</a>
+                </div>
+            </div>
+            
+            <div style="margin-top:40px; text-align:center; color:var(--mute); font-size:0.9rem;">
+                *Pago único. Sin rentas mensuales. Propiedad total del código.
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA FINAL ═══ -->
+    <section class="cta-final">
+        <div class="wrap">
+            <h2>¿LISTO PARA EL<br>SIGUIENTE ROUND?</h2>
+            <p style="color:#fff; opacity:0.8; font-size:1.2rem; margin-bottom:40px;">Hablemos sobre cómo escalar tu academia hoy mismo en Colombia.</p>
+            <a href="https://wa.me/5215574834022?text=Hola,%20vengo%20de%20la%20presentación%20de%20MMA%20Colombia.%20Quiero%20digitalizar%20mi%20academia." class="btn-wa" target="_blank">
+                <i data-lucide="message-circle" size="24"></i> Iniciar Combate Digital
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        © 2026 Gnosis Enterprise Colombia · Ingeniería · Marketing · Análisis
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const obs = new IntersectionObserver(e => {
+            e.forEach(t => { if (t.isIntersecting) t.target.classList.add('visible') })
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Confección Yucateca on Digital — Gnosis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap');
+
+                :root {
+            --dark: #111827;
+            --steel: #1F2937;
+            --light: #F9FAFB;
+            --teal: #0F766E;
+
+            --bg: #F9FAFB;
+            --bg-card: #FFFFFF;
+            --text: #111827;
+            --ink: #111827;
+            --text-muted: #4B5563;
+            
+            --primary: #8B5CF6;
+            --primary-soft: rgba(139, 92, 246, 0.12);
+            --accent: #10B981;
+            --border: rgba(17, 24, 39, 0.08);
+            
+            --font-main: 'Inter', sans-serif;
+            --sans: 'Inter', sans-serif;
+            --font-head: 'Inter', sans-serif;
+            --display: 'Inter', sans-serif;
+            
+            --radius: 16px;
+            --radius-btn: 8px;
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--sans); color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; overflow-x:hidden; } .wrap { max-width:1200px; margin:0 auto; padding:0 clamp(20px,5vw,60px); }
+        .hero { min-height:100vh; display:flex; align-items:center; position:relative; overflow:hidden; background:var(--dark); }
+        .hero::before { content:''; position:absolute; top:-30%; right:-20%; width:700px; height:700px; background:radial-gradient(circle,var(--primary) 0%,transparent 70%); opacity:0.08; filter:blur(80px); }
+        .hero-inner { position:relative; z-index:2; padding:clamp(80px,12vh,140px) 0; }
+        .hero-badge { display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(166,138,98,0.4); padding:8px 18px; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:30px; font-weight:400; }
+        .hero h1 { font-family:var(--display); font-size:clamp(3rem,7vw,5.5rem); font-weight:300; color:#fff; line-height:1.05; max-width:750px; margin-bottom:25px; font-style:italic; }
+        .hero h1 span { color:var(--accent); font-style:normal; }
+        .hero-sub { font-size:clamp(1rem,1.8vw,1.1rem); color:var(--text); max-width:500px; line-height:1.8; margin-bottom:40px; font-weight:300; letter-spacing:0.3px; }
+        .hero-cta { display:inline-flex; align-items:center; gap:10px; border:1px solid var(--accent); color:var(--accent); padding:16px 36px; text-decoration:none; font-size:0.75rem; font-weight:400; letter-spacing:2px; text-transform:uppercase; transition:all 0.4s var(--ease); }
+        .hero-cta:hover { background:var(--accent); color:var(--dark); transform:translateY(-2px); }
+        .section { padding:clamp(60px,10vw,120px) 0; } .section-label { font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--primary); font-weight:500; margin-bottom:12px; } .section-title { font-family:var(--display); font-size:clamp(2.2rem,4.5vw,3.5rem); font-weight:300; color:var(--dark); line-height:1.15; margin-bottom:20px; } .section-desc { font-size:1rem; color:var(--text); max-width:550px; line-height:1.8; margin-bottom:50px; }
+        .bento { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; } .bento-card { padding:clamp(25px,3vw,40px); position:relative; overflow:hidden; transition:transform 0.4s var(--ease); } .bento-card:hover { transform:translateY(-4px); } .bento-card.span-8 { grid-column:span 8; } .bento-card.span-6 { grid-column:span 6; } .bento-card.span-4 { grid-column:span 4; }
+        .bento-card.charcoal { background:var(--dark); color:#fff; } .bento-card.sand { background:var(--primary); color:#fff; } .bento-card.bone { background:var(--bone); } .bento-card.cream { background:var(--primary-soft); }
+        .bento-icon { width:48px; height:48px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+        .bento-card.charcoal .bento-icon { color:var(--accent); } .bento-card.sand .bento-icon { color:rgba(255,255,255,0.8); } .bento-card.bone .bento-icon { color:var(--primary); }
+        .bento-card h3 { font-family:var(--display); font-size:clamp(1.3rem,2.5vw,1.8rem); font-weight:300; margin-bottom:12px; line-height:1.25; } .bento-card p { font-size:0.9rem; line-height:1.7; opacity:0.75; }
+        .bento-stat { font-family:var(--display); font-size:clamp(3rem,6vw,5rem); font-weight:300; line-height:1; margin-bottom:8px; font-style:italic; }
+        .problem-section { background:var(--bone); } .problem-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin-top:40px; } .problem-card { background:#fff; padding:30px; border-left:1px solid var(--accent); transition:all 0.3s var(--ease); } .problem-card:hover { box-shadow:0 10px 30px rgba(0,0,0,0.04); transform:translateY(-3px); } .problem-card .num { font-family:var(--display); font-size:3.5rem; font-weight:300; color:var(--primary); opacity:0.4; line-height:1; margin-bottom:15px; font-style:italic; } .problem-card h4 { font-size:0.95rem; font-weight:600; margin-bottom:8px; } .problem-card p { font-size:0.88rem; color:var(--text); line-height:1.7; }
+        .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-top:50px; } .price-card { background:#fff; border:1px solid #E5E5E5; padding:40px 35px; position:relative; transition:all 0.3s var(--ease); } .price-card:hover { box-shadow:0 20px 40px rgba(0,0,0,0.06); transform:translateY(-4px); } .price-card.featured { border:1px solid var(--primary); background:var(--bone); } .price-tag { position:absolute; top:0; right:30px; background:var(--dark); color:var(--accent); font-size:0.6rem; font-weight:400; letter-spacing:2px; text-transform:uppercase; padding:8px 14px; } .price-card h4 { font-size:0.7rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--primary); margin-bottom:12px; font-weight:500; } .price-amount { font-family:var(--display); font-size:2.8rem; font-weight:300; color:var(--dark); margin-bottom:8px; } .price-amount span { font-size:1rem; color:var(--text); font-family:var(--sans); } .price-desc { font-size:0.88rem; color:var(--text); margin-bottom:25px; line-height:1.6; } .price-features { list-style:none; } .price-features li { display:flex; align-items:center; gap:12px; font-size:0.88rem; padding:10px 0; border-bottom:1px solid #f0f0f0; } .price-features li:last-child { border:none; } .price-features li i { color:var(--primary); flex-shrink:0; opacity:0.7; }
+        .autofac-banner { background:var(--dark); padding:clamp(30px,4vw,50px); color:#fff; display:flex; align-items:center; gap:30px; margin-top:50px; } .autofac-icon { width:64px; height:64px; border:1px solid var(--accent); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--accent); } .autofac-banner h3 { font-family:var(--display); font-size:1.3rem; font-weight:300; margin-bottom:6px; } .autofac-banner p { font-size:0.9rem; color:var(--text); line-height:1.6; }
+        .cta-section { background:var(--dark); text-align:center; padding:clamp(80px,12vw,140px) clamp(20px,5vw,60px); position:relative; } .cta-section h2 { font-family:var(--display); font-size:clamp(2.2rem,5vw,3.5rem); color:#fff; font-weight:300; font-style:italic; margin-bottom:15px; } .cta-section p { color:var(--text); font-size:0.95rem; margin-bottom:35px; letter-spacing:0.3px; } .btn-wa { display:inline-flex; align-items:center; gap:10px; border:1px solid var(--accent); color:var(--accent); padding:18px 40px; text-decoration:none; font-size:0.75rem; font-weight:400; letter-spacing:2px; text-transform:uppercase; transition:all 0.3s var(--ease); } .btn-wa:hover { background:var(--accent); color:var(--dark); transform:translateY(-2px); }
+        .footer-mini { text-align:center; padding:30px; font-size:0.75rem; color:var(--text); border-top:1px solid #f0f0f0; }
+        /* ══ ALTA DENSIDAD MÓVIL ══ */
+        @media (max-width: 768px) {
+            .bento-card.span-8,.bento-card.span-6,.bento-card.span-4,.bento-card.span-12 { grid-column: span 12; }
+            .autofac-banner { flex-direction: column; text-align: center; }
+            .hero { min-height: auto; }
+            .hero-inner { padding: clamp(50px, 8vh, 80px) 0; }
+            .hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); }
+            .hero-sub { font-size: 0.9rem; }
+            .hero-badge { font-size: 0.6rem; padding: 6px 14px; margin-bottom: 18px; }
+            .section { padding: clamp(36px, 6vw, 70px) 0; }
+            .section-title { font-size: clamp(1.4rem, 5vw, 2.2rem) !important; margin-bottom: 10px; }
+            .section-desc { font-size: 0.88rem; margin-bottom: 28px; }
+            /* Pricing: 2 columnas compactas */
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+                margin-top: 20px !important;
+            }
+            .price-card { padding: 16px 10px !important; }
+            .price-card .price-amount { font-size: 1.5rem !important; }
+            .price-card .price-payment { font-size: 0.62rem; padding-bottom: 10px; margin-bottom: 10px; }
+            .price-features li { font-size: 0.7rem !important; padding: 5px 0 !important; }
+            .price-cta { padding: 10px !important; font-size: 0.72rem !important; }
+            .price-tag { font-size: 0.55rem !important; padding: 4px 10px !important; }
+            /* Monthly: 2 columnas */
+            .monthly-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                margin-top: 20px !important;
+            }
+            .monthly-card { padding: 14px 10px !important; }
+            .monthly-card h4 { font-size: 0.82rem !important; }
+            .monthly-price { font-size: 1.1rem !important; margin-bottom: 10px !important; }
+            .monthly-card li { font-size: 0.65rem !important; }
+            /* Problems: 2 columnas */
+            .problem-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                margin-top: 20px !important;
+            }
+            .problem-card { padding: 16px !important; }
+            .problem-card .num { font-size: 2rem !important; }
+            .problem-card h4 { font-size: 0.88rem !important; }
+            .problem-card p { font-size: 0.72rem !important; }
+            /* Autofac banner */
+            .autofac-banner { padding: 18px !important; gap: 14px !important; }
+            .autofac-banner h3 { font-size: 0.95rem !important; }
+            .autofac-banner p { font-size: 0.75rem !important; }
+            /* CTA */
+            .cta-section { padding: 40px 16px !important; }
+            .cta-section h2 { font-size: 1.4rem !important; }
+            .btn-wa { padding: 14px 24px !important; font-size: 0.8rem !important; }
+        }
+        @media (max-width: 480px) {
+            /* Mantener 2 columnas en pricing/monthly incluso en móviles pequeños */
+            .pricing-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+            .price-card { padding: 12px 8px !important; }
+            .price-card .price-amount { font-size: 1.3rem !important; }
+            .price-features li { font-size: 0.62rem !important; }
+            .monthly-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+            .problem-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+            .section-title { font-size: clamp(1.2rem, 5vw, 1.8rem) !important; }
+        } .autofac-banner { flex-direction:column; text-align:center; } }
+
+        /* ══════ 2026 STANDARDIZED PRICING ══════ */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; margin-top: 40px; }
+        .price-card { background: #fff; border: 1px solid #E5E5E5; padding: 32px 24px; transition: all 0.4s var(--ease); position: relative; display: flex; flex-direction: column; text-align: left; }
+        .price-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(166,138,98,0.1); border-color: var(--primary); }
+        .price-card.featured { border: 1px solid var(--primary); background: var(--bone); }
+        .price-tag { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--dark); color: var(--accent); font-size: 0.6rem; font-weight: 400; padding: 6px 18px; letter-spacing: 2px; white-space: nowrap; z-index: 10; text-transform: uppercase; }
+        .price-tier { font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .price-amount { font-family: var(--display); font-size: 2.22rem; font-weight: 300; color: var(--dark); margin-bottom: 4px; display: flex; align-items: baseline; gap: 4px; }
+        .price-amount span { font-size: 0.85rem; color:var(--text); font-weight: 400; font-family: var(--sans); }
+        .price-payment { font-size: 0.72rem; color:var(--text); margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #F0F0F0; font-style: italic; }
+        .price-features { list-style: none; margin-bottom: 25px; flex-grow: 1; }
+        .price-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.8rem; color: var(--ink); padding: 8px 0; border-bottom: 1px solid #F9F9F9; text-align: left; }
+        .price-features li i { color: var(--primary); flex-shrink: 0; margin-top: 3px; opacity: 0.7; }
+        .price-cta { width: 100%; padding: 14px; border: 1px solid var(--primary); font-weight: 400; font-size: 0.72rem; text-align: center; text-decoration: none; transition: all 0.3s var(--ease); cursor: pointer; display: block; letter-spacing: 2px; text-transform: uppercase; }
+        .cta-standard { border-color: var(--primary); color: var(--primary); }
+        .cta-primary { background: var(--dark); color: #fff; border-color: var(--dark); }
+        .cta-gold { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .price-justify { font-size: 0.72rem; color:var(--text); background: rgba(166,138,98,0.05); padding: 12px; margin-top: 15px; line-height: 1.5; border-left: 2px solid var(--accent); }
+        .price-justify strong { color: var(--primary); }
+
+        /* ══════ MONTHLY SERVICES ══════ */
+        .monthly-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; }
+        .monthly-card { background: #fff; border: 1px solid #E5E5E5; padding: 30px; transition: all 0.3s var(--ease); text-align: left; }
+        .monthly-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.03); }
+        .monthly-icon { color: var(--primary); margin-bottom: 15px; display: block; opacity: 1; }
+        .monthly-card h4 { font-family: var(--display); font-size: 1.3rem; font-weight: 400; margin-bottom: 10px; color: var(--dark); font-style: italic; }
+        .monthly-price { font-family: var(--display); font-size: 1.6rem; font-weight: 300; color: var(--dark); margin-bottom: 15px; }
+        .monthly-price span { font-size: 0.85rem; color:var(--text); font-weight: 400; font-family: var(--sans); }
+        .monthly-card ul { list-style: none; }
+        .monthly-card li { font-size: 0.85rem; color: #3F3F46; padding: 6px 0; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+        .monthly-card li i { color: var(--accent); font-size: 0.8rem; margin-top: 4px; }
+
+        .reveal { opacity:0; transform:translateY(30px); transition:all 0.7s var(--ease); }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+    
+
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+        }
+        h1, h2, h3, h4, .section-title {
+            font-family: var(--font-head);
+        }
+        .bento-card, .price-card, .problem-card, .monthly-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        /* Glassmorphism support if bg-card has alpha */
+        .bento-card, .price-card {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .btn-wa, .hero-cta, .price-cta {
+            border-radius: var(--radius-btn) !important;
+        }
+
+/* ══════ GNOSIS PREMIUM INTERACTIVITY & PDF ENGINE OVERRIDES ══════ */
+        
+        /* Premium Hover States & Magnetism */
+        .bento-card, .price-card, .problem-card, .monthly-card, .autofac-banner {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s ease-out !important;
+        }
+        
+        .bento-card:hover, .problem-card:hover, .monthly-card:hover {
+            transform: translateY(-6px) !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-10px) !important;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1) !important;
+            z-index: 5;
+        }
+
+        /* Buttons Interactivity */
+        .hero-cta, .btn-wa, .price-cta {
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-cta:hover, .btn-wa:hover, .price-cta:hover {
+            transform: translateY(-3px) scale(1.02) !important;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+            filter: brightness(1.05);
+        }
+
+        .hero-cta::after, .btn-wa::after, .price-cta::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            transition: 0.6s;
+        }
+        
+        .hero-cta:hover::after, .btn-wa:hover::after, .price-cta:hover::after {
+            left: 150%;
+        }
+
+        /* Typography Flow Standard (Clamp enforcement for perfect mobile/desktop scale) */
+        .section-title { font-size: clamp(2rem, 4vw, 3.2rem) !important; line-height: 1.15 !important; }
+        .bento-card h3 { font-size: clamp(1.1rem, 2vw, 1.4rem) !important; line-height: 1.3 !important; }
+        .bento-stat { font-size: clamp(2.5rem, 5vw, 4rem) !important; line-height: 1 !important; }
+
+        /* ══════ A4 PERFECT PRINT ENGINE ══════ */
+        @media print {
+            @page { 
+                size: A4; 
+                margin: 0; 
+            }
+            body { 
+                margin: 0; 
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important; 
+                height: 100%;
+            }
+            
+            .reveal { 
+                opacity: 1 !important; 
+                transform: none !important; 
+                transition: none !important; 
+            }
+            
+            section { 
+                page-break-after: always !important; 
+                break-after: page !important; 
+                padding: 15mm 15mm !important;
+                display: block !important;
+                height: 297mm !important;
+                width: 210mm !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+            
+            .hero {
+                display: flex !important; 
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+                text-align: center !important;
+                padding: 20mm !important;
+            }
+            
+            .bento, .problem-grid, .pricing-grid, .monthly-grid { 
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 5mm !important; 
+                margin: 0 !important;
+            }
+            
+            /* Pricing fallback for 3 columns if 3 packages are present (letting grid flow naturally if auto-fit, but forced width helps A4) */
+            .pricing-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+                grid-auto-rows: max-content !important;
+            }
+
+            .bento-card, .problem-card, .price-card, .monthly-card, .autofac-banner { 
+                page-break-inside: avoid !important; 
+                break-inside: avoid !important;
+                margin-bottom: 0 !important;
+                padding: 10pt !important;
+                border: 1px solid rgba(0,0,0,0.1) !important;
+            }
+
+            .bento-card.span-8, .bento-card.span-6, .bento-card.span-4 {
+                grid-column: span 1 !important;
+            }
+
+            .section-title { font-size: 24pt !important; margin-bottom: 5mm !important; }
+            .section-desc { font-size: 11pt !important; margin-bottom: 8mm !important; }
+            .price-amount { font-size: 18pt !important; }
+            .price-card h4 { font-size: 10pt !important; }
+            .price-features li { font-size: 8pt !important; margin-bottom: 2pt !important; padding: 2pt 0 !important; }
+            
+            .cta-section { page-break-after: avoid !important; break-after: avoid !important; height: auto !important; padding: 10mm !important; }
+            .footer-mini { page-break-before: avoid !important; break-before: avoid !important; }
+            .btn-wa { display: none !important; }
+        }
+
+</style><!-- ══ PREMIUM OVERRIDES ══ -->
+</head>
+<body>
+    <section class="hero"><div class="hero-inner wrap"><div class="hero-badge">Mérida & Textiles</div><h1>Exportando la alta confección <span>yucateca</span></h1><p class="hero-sub">Las boutiques de ropa tradicional pierden millones al venderle solo al turista que entra caminando. Tu lino merece clientes de toda la República.</p><a href="#solucion" class="hero-cta">Descubrir el modelo <i data-lucide="arrow-down" size="14"></i></a></div></section>
+    <section class="section problem-section"><div class="wrap"><div class="section-label reveal">El estancamiento</div><h2 class="section-title reveal">¿Por qué tu lino se percibe<br>como "artesanía de mercado"?</h2><div class="problem-grid"><div class="problem-card reveal"><div class="num">01</div><h4>Ventas solo por Inbox</h4><p>Si tu único canal es Instagram con "precio por DM", la percepción corporativa cae. La gente foránea te ve como informal y no justifica tus márgenes.</p></div><div class="problem-card reveal"><div class="num">02</div><h4>Sin alcance nacional</h4><p>Dependes del tráfico peatonal de turistas en el Centro. Las bodas en Cancún, los corporativos de CDMX — todo ese mercado masivo no te conoce.</p></div><div class="problem-card reveal"><div class="num">03</div><h4>Marca sin posicionamiento</h4><p>Sin un atelier digital de nivel Net-a-Porter, tu marca no se diferencia de las 200 tiendas de guayaberas en la Calle 62. Necesitas crear deseo.</p></div></div></div></section>
+    <section class="section" id="solucion"><div class="wrap"><div class="section-label reveal">La solución</div><h2 class="section-title reveal">Tu atelier digital de<br>nivel internacional</h2><div class="bento"><div class="bento-card span-8 charcoal reveal"><div class="bento-icon"><i data-lucide="gem" size="28"></i></div><h3>Salón de Ventas con Pre-Compra → WhatsApp</h3><p>Un portal editorial inmersivo: tu clienta de Monterrey navega tus colecciones con fotografía de boutique, elige talla y color, y te llega un pedido pre-armado al WhatsApp listo para cobrar y enviar. Sin Shopify. Sin comisiones mensuales.</p></div><div class="bento-card span-4 sand reveal"><div class="bento-stat">∞</div><div style="font-size:0.85rem;">Alcance nacional sin rentas mensuales</div></div><div class="bento-card span-6 bone reveal"><div class="bento-icon"><i data-lucide="crown" size="24"></i></div><h3>Percepción de Lujo Real</h3><p>Un corporativo en CDMX cotizando uniformes de guayabera ve tu web y automáticamente sabe que va a pagar premium. El sitio justifica el precio.</p></div><div class="bento-card span-6 cream reveal"><div class="bento-icon"><i data-lucide="heart" size="24"></i></div><h3>Módulo Bodas & Eventos</h3><p>Un formulario especial para bodas de playa: ¿Cuántos novios? ¿Damas? ¿Tallas? Te llega la cotización estructurada para pedidos masivos.</p></div></div></div></section>
+    <section class="section" style="background:var(--bone); text-align:center;"><div class="wrap"><div class="section-label reveal">Demo</div><h2 class="section-title reveal" style="max-width:600px; margin:0 auto 15px;">Siente la sutileza del lino en digital</h2><p class="section-desc reveal" style="margin:0 auto 35px;">Navega nuestro prototipo XIAM como si fueras compradora.</p><a href="https://demo-tienda-de-ropa.pages.dev" target="_blank" class="hero-cta reveal">Visitar Atelier Digital <i data-lucide="arrow-right" size="14"></i></a></div></section>
+    <section class="section">
+        <div class="wrap">
+            <div class="section-label reveal">Inversión</div>
+            <h2 class="section-title reveal">Colección de inversiones digital</h2>
+            
+            
+            <div class="pricing-grid">
+                <!-- PAQUETE 1 -->
+                <div class="price-card reveal">
+                    <div class="price-tier" style="margin-bottom:12px; font-weight:800; color:var(--primary);"><i data-lucide="rocket" size="16"></i> Escaparate Digital</div>
+                    <div class="price-amount" style="font-size:2.8rem; margin-bottom:5px; color:var(--dark);">$4,500 <span style="font-size:1rem;color:inherit;">MXN</span></div>
+                    <div class="price-payment" style="font-size:0.8rem; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">Pago único · Entrega en 4 días</div>
+                    <ul class="price-features" style="font-size:0.9rem;">
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Multi-Sección:</strong> Hasta 4 páginas internas</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Carrito Inteligente</strong> automático hacia WhatsApp</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Diseño 100% mobile-first premium</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Botón flotante siempre a WhatsApp</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Integración Google Maps y llamadas</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Hosting Cloudflare gratis de por vida</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Blindaje anti-caídas DDoS y SSL</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Incluye 3 ocasiones</strong> soporte técnico</li>
+                    </ul>
+                    <div class="price-justify" style="margin-top:auto; font-size:0.8rem; padding:10px; background:rgba(0,0,0,0.03); border-radius:6px;"><strong>Condiciones:</strong> 50% anticipo, 50% a la entrega. Cliente solo paga dominio anual (~$500 MXN/año). Libre de rentas.</div>
+                    <a href="https://wa.me/5219991234567?text=Me%20interesa%20el%20paquete%20Escaparate%20Digital" class="price-cta cta-standard" style="margin-top:20px; display:block; padding:15px; text-align:center; background:var(--light); color:var(--dark); text-decoration:none; font-weight:700; border-radius:8px;">Solicitar Paquete →</a>
+                </div>
+
+                <!-- PAQUETE 2 -->
+                <div class="price-card featured reveal" style="border:2px solid var(--primary);">
+                    <div class="price-tag" style="background:var(--primary); color:#fff; padding:6px 14px; border-radius:100px; font-size:0.75rem; position:absolute; top:-16px; left:50%; transform:translateX(-50%); white-space:nowrap; z-index:10; font-weight:800; box-shadow:0 10px 20px rgba(0,0,0,0.1);">⭐ MÁS POPULAR — MEJOR VALOR</div>
+                    <div class="price-tier" style="margin-bottom:12px; font-weight:800; color:var(--primary);"><i data-lucide="zap" size="16"></i> Máquina de Ventas</div>
+                    <div class="price-amount" style="font-size:2.8rem; margin-bottom:5px; color:var(--dark);">$7,500 <span style="font-size:1rem;color:inherit;">MXN</span></div>
+                    <div class="price-payment" style="font-size:0.8rem; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">Pago único · Entrega en 10 días</div>
+                    <ul class="price-features" style="font-size:0.9rem;">
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Todo el Escaparate Digital, más:</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Autenticación y Login:</strong> Motor seguro con Firebase Auth.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Panel de Administrador Pro:</strong> Control de colores, textos y precios en vivo.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Agenda Interactiva Dual:</strong> Reservas automatizadas con pagos.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Alertas y tracking por WhatsApp/Email.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Estadísticas de rentabilidad activas.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Dominio web comercial .com GRATIS 1 año.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Incluye 5 ocasiones</strong> de soporte técnico.</li>
+                    </ul>
+                    <div class="price-justify" style="margin-top:auto; font-size:0.8rem; padding:10px; background:rgba(0,0,0,0.03); border-radius:6px;"><strong>Condiciones:</strong> 50% anticipo, 50% entrega. Incorpora Bases de Datos Cloud activas.</div>
+                    <a href="https://wa.me/5219991234567?text=Me%20interesa%20el%20paquete%20Maquina%20de%20Ventas" class="price-cta cta-gold" style="margin-top:20px; display:block; padding:15px; text-align:center; background:var(--primary); color:#fff; text-decoration:none; font-weight:700; border-radius:8px;">Solicitar Paquete →</a>
+                </div>
+
+                <!-- PAQUETE 3 -->
+                <div class="price-card reveal">
+                    <div class="price-tier" style="margin-bottom:12px; font-weight:800; color:var(--primary);"><i data-lucide="crown" size="16"></i> Embudo Premium</div>
+                    <div class="price-amount" style="font-size:2.8rem; margin-bottom:5px; color:var(--dark);">$14,500 <span style="font-size:1rem;color:inherit;">MXN</span></div>
+                    <div class="price-payment" style="font-size:0.8rem; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">Pago único · Entrega en 3 semanas</div>
+                    <ul class="price-features" style="font-size:0.9rem;">
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Base de Máquina de Ventas, más:</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Portal de Fidelización:</strong> Usuarios crean perfil con Monedero e Historial.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Descarga Financiera de Excel:</strong> Reportes de ventas e inventario en 1-clic.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Notificador Plus:</strong> Automatización para encuestas post-venta.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Hasta 10 páginas + Blog enfocado a SEO.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Integración CRM Analytics Google Tags.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Incluye 7 ocasiones VIP</strong> soporte alto nivel.</li>
+                    </ul>
+                    <div class="price-justify" style="margin-top:auto; font-size:0.8rem; padding:10px; background:rgba(0,0,0,0.03); border-radius:6px;"><strong>Condiciones:</strong> 50% anticipo, 50% entrega. Incluye el onboarding para equipos.</div>
+                    <a href="https://wa.me/5219991234567?text=Me%20interesa%20el%20paquete%20Embudo%20Premium" class="price-cta" style="margin-top:20px; display:block; padding:15px; text-align:center; background:var(--dark); color:#fff; text-decoration:none; font-weight:700; border-radius:8px;">Solicitar Paquete →</a>
+                </div>
+
+                <!-- PAQUETE 4 -->
+                <div class="price-card reveal">
+                    <div class="price-tier" style="margin-bottom:12px; font-weight:800; color:var(--primary);"><i data-lucide="rocket" size="16"></i> Titanium — Extreme</div>
+                    <div class="price-amount" style="font-size:2.8rem; margin-bottom:5px; color:var(--dark);">$25,000 <span style="font-size:1rem;color:inherit;">MXN+</span></div>
+                    <div class="price-payment" style="font-size:0.8rem; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">Cotización · 4-6 semanas</div>
+                    <ul class="price-features" style="font-size:0.9rem;">
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Todo el Embudo Premium, y además:</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Mini-ERP de Múltiples Empleados:</strong> Autocalcula ventas y asigna comisiones justas.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>E-Commerce Proactivo:</strong> Rescate de carritos automático al WhatsApp con rebaja.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Generador Sat Autónomo:</strong> Auto-timbrado facturación automática.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Modelado Bases de datos Cloud Premium.</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Incluye 10 ocasiones</strong> soporte y mejoras de desarrollo.</li>
+                    </ul>
+                    <div class="price-justify" style="margin-top:auto; font-size:0.8rem; padding:10px; background:rgba(0,0,0,0.03); border-radius:6px;"><strong>Condiciones:</strong> 40% inicial y resto contra entrega progresiva con coaching corporativo.</div>
+                    <a href="https://wa.me/5219991234567?text=Me%20interesa%20el%20paquete%20Titanium" class="price-cta" style="margin-top:20px; display:block; padding:15px; text-align:center; background:var(--light); color:var(--dark); text-decoration:none; font-weight:700; border-radius:8px;">Cotizar Nivel →</a>
+                </div>
+            </div>
+
+            <div class="autofac-banner reveal">
+                <div class="autofac-icon"><i data-lucide="receipt" size="28"></i></div>
+                <div>
+                    <h3>Autofacturación para tus Compradores</h3>
+                    <p>Tus clientes corporativos generan su propia factura CFDI desde tu portal ingresando su RFC. Ideal para empresas que necesitan deducir uniformes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ MONTHLY SERVICES ═══ -->
+    <section class="section" style="background:var(--bone);">
+        <div class="wrap">
+            <div class="section-label reveal">Continuidad</div>
+            <h2 class="section-title reveal">Servicios Recurrentes Opcionales</h2>
+            <p class="section-desc reveal">Para boutiques que buscan dominar el mercado digital sin complicaciones técnicas.</p>
+            
+            
+            
+            <div class="monthly-grid">
+                <div class="monthly-card reveal" style="padding:25px;">
+                    <div class="monthly-icon" style="color:var(--primary); margin-bottom:15px;"><i data-lucide="ticket" size="32"></i></div>
+                    <h4 style="font-size:1.1rem; margin-bottom:10px;">Ticket Express Único</h4>
+                    <div class="monthly-price" style="font-size:1.4rem; font-weight:800; margin-bottom:15px;">$179 <span>MXN / ocasión</span></div>
+                    <ul style="font-size:0.85rem; line-height:1.4;">
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> Intervención técnica puntual libre</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> Ajustes estéticos en código</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> <em>Para cuando gastes tus accesos gratis</em></li>
+                    </ul>
+                </div>
+                <div class="monthly-card reveal" style="padding:25px;">
+                    <div class="monthly-icon" style="color:var(--primary); margin-bottom:15px;"><i data-lucide="shield-check" size="32"></i></div>
+                    <h4 style="font-size:1.1rem; margin-bottom:10px;">Plan Vitalidad</h4>
+                    <div class="monthly-price" style="font-size:1.4rem; font-weight:800; margin-bottom:15px;">$290 <span>MXN / mes</span></div>
+                    <ul style="font-size:0.85rem; line-height:1.4;">
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> Monitoreo técnico anti-caídas 24/7</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> Dos cambios textuales web/mes</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> <em>Ahorro directo en compa de Tickets</em></li>
+                    </ul>
+                </div>
+                <div class="monthly-card reveal" style="padding:25px;">
+                    <div class="monthly-icon" style="color:var(--primary); margin-bottom:15px;"><i data-lucide="star" size="32"></i></div>
+                    <h4 style="font-size:1.1rem; margin-bottom:10px;">Reputación QR Defensivo</h4>
+                    <div class="monthly-price" style="font-size:1.4rem; font-weight:800; margin-bottom:15px;">$399 <span>MXN / mes</span></div>
+                    <ul style="font-size:0.85rem; line-height:1.4;">
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> QR físico local de escudo filtro</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> Bloqueo de reseñas nocivas (1-3) ⭐</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> <em>Incentivo masivo de ranking Maps</em></li>
+                    </ul>
+                </div>
+                <div class="monthly-card reveal" style="padding:25px;">
+                    <div class="monthly-icon" style="color:var(--primary); margin-bottom:15px;"><i data-lucide="radio" size="32"></i></div>
+                    <h4 style="font-size:1.1rem; margin-bottom:10px;">Omnicanalidad Bot Abierta</h4>
+                    <div class="monthly-price" style="font-size:1.4rem; font-weight:800; margin-bottom:15px;">$480 <span>MXN / mes</span></div>
+                    <ul style="font-size:0.85rem; line-height:1.4;">
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> Apertura en envíos masivos autom.</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> SMS y alertas WA bidireccional</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> <em>Obligatorio en negocios saturados</em></li>
+                    </ul>
+                </div>
+                <div class="monthly-card reveal" style="padding:25px;">
+                    <div class="monthly-icon" style="color:var(--primary); margin-bottom:15px;"><i data-lucide="trending-up" size="32"></i></div>
+                    <h4 style="font-size:1.1rem; margin-bottom:10px;">Élite Growth + Soporte</h4>
+                    <div class="monthly-price" style="font-size:1.4rem; font-weight:800; margin-bottom:15px;">$620 <span>MXN / mes</span></div>
+                    <ul style="font-size:0.85rem; line-height:1.4;">
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> <strong>Soporte Ilimitado:</strong> 0$ en tickets estra</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> Exportación de tráfico (G-Analytics)</li>
+                        <li style="margin-bottom:5px;"><i data-lucide="plus" size="12" style="color:var(--primary);"></i> <em>Implementación banners a placer</em></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ARMA TU PAQUETE TABLE ADDED -->
+            <div class="reveal" style="margin-top: 60px; padding: 30px; background: #fff; border-radius: var(--radius); border: 1px solid #E2E8F0; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                <div class="section-label" style="text-align:center; font-weight:800; color:var(--primary); margin-bottom:10px;">ARMA TU ECOSISTEMA</div>
+                <h3 style="text-align:center; font-family:var(--display); font-size:2rem; margin-bottom:10px; color:var(--dark);">Módulos a la Carta</h3>
+                <p style="text-align:center; color:var(--text-muted); font-size:1rem; margin-bottom:30px;">Precios unitarios en caso de requerir funciones fuera de paquete regular.</p>
+                
+                <div style="overflow-x:auto;">
+                    <table style="width:100%; border-collapse: collapse; font-size:0.9rem; text-align:left;">
+                        <thead>
+                            <tr style="border-bottom:2px solid var(--primary); color:var(--dark); font-weight:800;">
+                                <th style="padding:15px;">Módulo Tecnológico (Desarrollo y API's)</th>
+                                <th style="padding:15px; white-space:nowrap;">Costo Individual MXN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Diseño Multi-Page Frontend y Protocolos Security Web</td><td style="padding:15px; font-weight:700; color:var(--dark);">$3,500</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Carrito de Compras / Catálogo directo UX a WhatsApp</td><td style="padding:15px; font-weight:700; color:var(--dark);">$1,500</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Módulo Editor (Panel Libre de Textos, Colores, Ofertas)</td><td style="padding:15px; font-weight:700; color:var(--dark);">$2,000</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Módulo Backend Autenticación Usuarios Privado (Login)</td><td style="padding:15px; font-weight:700; color:var(--dark);">$2,500</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Plataforma Citas Live (Doble Sincronización + Pagos Directos en web)</td><td style="padding:15px; font-weight:700; color:var(--dark);">$4,500</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Módulo Fidelidad Corporativa Privada (Monedero, Rutas de Cliente)</td><td style="padding:15px; font-weight:700; color:var(--dark);">$4,000</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">API Exportadora Transacciones & Stocks Administrativos (Excel)</td><td style="padding:15px; font-weight:700; color:var(--dark);">$1,500</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Integración de Bot de Disparos Bi-Direccional Automático SMS/WhatsApp</td><td style="padding:15px; font-weight:700; color:var(--dark);">$2,500</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Mini-ERP Staff Limitado (Cuentas empleadas y auto-cálculos de comisiones)</td><td style="padding:15px; font-weight:700; color:var(--dark);">$4,000</td></tr>
+                            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:15px;">Motor E-Commerce Avanzado React + Rescate Email "Carritos Abandonados"</td><td style="padding:15px; font-weight:700; color:var(--dark);">$5,000</td></tr>
+                            <tr style="border-bottom:2px solid var(--primary);"><td style="padding:15px;">Construcción API de Timbrado Facturación Exclusiva Remota (PAC Libre)</td><td style="padding:15px; font-weight:700; color:var(--dark);">$5,000</td></tr>
+                            <tr style="background:rgba(0,0,0,0.03);"><td style="padding:15px; font-weight:800; color:var(--dark);">SUMATORIA AL COMPRAR POR PIEZAS:</td><td style="padding:15px; font-weight:800; color:var(--primary);">> $36,000 MXN</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="cta-section"><h2>Elige no depender del peatón</h2><p>Agenda una mesa de diálogo sin costo sobre tus métricas de venta.</p><a href="https://wa.me/521" class="btn-wa" target="_blank">Agendar consultoría de marca</a></section>
+    <div class="footer-mini">© 2026 Gnosis Digital · Ingeniería · Marketing · Análisis Financiero</div>
+    <script>lucide.createIcons();const obs=new IntersectionObserver(e=>{e.forEach(t=>{if(t.isIntersecting)t.target.classList.add('visible')})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));</script>
+</body>
+</html>

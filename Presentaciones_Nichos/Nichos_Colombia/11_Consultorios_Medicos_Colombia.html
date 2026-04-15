@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Médica Digital Colombia — Gnosis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --dark: #0D1B2A;
+            --steel: #1B3A5C;
+            --light: #F0F7FF;
+            --teal: #0077CC;
+
+            --bg: #F0F7FF;
+            --bg-card: #FFFFFF;
+            --text: #1E3A5F;
+            --ink: #0D1B2A;
+            --text-muted: #4A6B8A;
+            
+            --primary: #005A9C;
+            --primary-soft: rgba(0, 90, 156, 0.10);
+            --accent: #00C2FF;
+            --border: rgba(0, 90, 156, 0.10);
+            
+            --font-main: 'Inter', sans-serif;
+            --sans: 'Inter', sans-serif;
+            --font-head: 'Inter', sans-serif;
+            --display: 'Inter', sans-serif;
+            
+            --radius: 16px;
+            --radius-btn: 10px;
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--sans); color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; overflow-x:hidden; } .wrap { max-width:1200px; margin:0 auto; padding:0 clamp(20px,5vw,60px); }
+        .hero { min-height:100vh; display:flex; align-items:center; position:relative; overflow:hidden; background:var(--dark); }
+        .hero::before { content:''; position:absolute; top:-20%; right:-10%; width:800px; height:800px; background:radial-gradient(circle, #005A9C 0%, transparent 65%); opacity:0.12; filter:blur(100px); }
+        .hero::after  { content:''; position:absolute; bottom:-20%; left:-10%; width:600px; height:600px; background:radial-gradient(circle, #00C2FF 0%, transparent 65%); opacity:0.08; filter:blur(90px); }
+        .hero-inner { position:relative; z-index:2; padding:clamp(80px,12vh,140px) 0; }
+        .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(0,90,156,0.2); border:1px solid rgba(0,194,255,0.35); border-radius:100px; padding:8px 18px; font-size:0.7rem; letter-spacing:1.5px; text-transform:uppercase; color:#7DD8FF; margin-bottom:30px; font-weight:600; }
+        .hero h1 { font-family:var(--display); font-size:clamp(2.5rem,5.5vw,4.5rem); font-weight:800; color:#fff; line-height:1.1; max-width:820px; margin-bottom:25px; }
+        .hero h1 span { color:var(--accent); }
+        .hero-sub { font-size:clamp(1rem,1.8vw,1.1rem); color:#94B8D6; max-width:560px; line-height:1.75; margin-bottom:40px; font-weight:400; }
+        .hero-cta { display:inline-flex; align-items:center; gap:10px; background:var(--primary); color:#fff; padding:16px 36px; border-radius:10px; text-decoration:none; font-size:0.8rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; transition:all 0.3s var(--ease); box-shadow:0 8px 30px rgba(0,90,156,0.4); }
+        .hero-cta:hover { background:var(--accent); color:var(--dark); transform:translateY(-2px); }
+        .section { padding:clamp(60px,10vw,120px) 0; } .section-label { font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--primary); font-weight:700; margin-bottom:12px; } .section-title { font-family:var(--display); font-size:clamp(2rem,4vw,3rem); font-weight:800; color:var(--dark); line-height:1.15; margin-bottom:20px; } .section-desc { font-size:1rem; color:var(--text-muted); max-width:550px; line-height:1.7; margin-bottom:50px; }
+        .bento { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; } .bento-card { border-radius:var(--radius); padding:clamp(25px,3vw,40px); position:relative; overflow:hidden; transition:transform 0.4s var(--ease); } .bento-card:hover { transform:translateY(-4px); } .bento-card.span-8 { grid-column:span 8; } .bento-card.span-6 { grid-column:span 6; } .bento-card.span-4 { grid-column:span 4; }
+        .bento-card.navy { background:var(--steel); color:#fff; } .bento-card.yellow { background:var(--accent); color:var(--dark); } .bento-card.ice { background:var(--primary-soft); } .bento-card.light { background:var(--light); }
+        .bento-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+        .bento-card.navy .bento-icon { background:rgba(0,194,255,0.15); color:#7DD8FF; } .bento-card.yellow .bento-icon { background:rgba(0,0,0,0.1); color:var(--dark); } .bento-card.ice .bento-icon { background:#fff; color:var(--primary); }
+        .bento-card h3 { font-size:clamp(1.1rem,2vw,1.4rem); font-weight:700; margin-bottom:10px; line-height:1.3; } .bento-card p { font-size:0.9rem; line-height:1.65; opacity:1; }
+        .bento-stat { font-size:clamp(2.5rem,5vw,4rem); font-weight:800; line-height:1; margin-bottom:8px; }
+        .problem-section { background:var(--light); } .problem-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin-top:40px; } .problem-card { background:#fff; border-radius:var(--radius); padding:30px; border:1px solid rgba(0,90,156,0.1); transition:all 0.3s var(--ease); } .problem-card:hover { box-shadow:0 10px 30px rgba(0,90,156,0.08); transform:translateY(-3px); } .problem-card .num { font-size:3rem; font-weight:800; color:var(--primary); opacity:0.2; line-height:1; margin-bottom:15px; } .problem-card h4 { font-size:1rem; font-weight:700; margin-bottom:8px; color:var(--dark); } .problem-card p { font-size:0.88rem; color:var(--text-muted); line-height:1.6; }
+        .autofac-banner { background:var(--steel); border-radius:var(--radius); padding:clamp(30px,4vw,50px); color:#fff; display:flex; align-items:center; gap:30px; margin-top:50px; } .autofac-icon { width:64px; height:64px; background:rgba(0,194,255,0.12); border-radius:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--accent); } .autofac-banner h3 { font-size:1.2rem; font-weight:700; margin-bottom:6px; } .autofac-banner p { font-size:0.9rem; color:#94B8D6; line-height:1.5; }
+        .cta-section { background:var(--dark); text-align:center; padding:clamp(80px,12vw,140px) clamp(20px,5vw,60px); } .cta-section h2 { font-size:clamp(2rem,4vw,3rem); color:#fff; font-weight:800; margin-bottom:15px; } .cta-section p { color:#94B8D6; font-size:1rem; margin-bottom:35px; } .btn-wa { display:inline-flex; align-items:center; gap:10px; background:#25D366; color:#fff; padding:18px 40px; border-radius:10px; text-decoration:none; font-size:0.9rem; font-weight:700; transition:all 0.3s var(--ease); box-shadow:0 8px 30px rgba(37,211,102,0.35); } .btn-wa:hover { transform:translateY(-2px) scale(1.02); }
+        .footer-mini { text-align:center; padding:30px; font-size:0.75rem; color:var(--text-muted); border-top:1px solid rgba(0,90,156,0.08); }
+        /* ══ ALTA DENSIDAD MÓVIL ══ */
+        @media (max-width: 768px) {
+            .bento-card.span-8,.bento-card.span-6,.bento-card.span-4,.bento-card.span-12 { grid-column: span 12; }
+            .autofac-banner { flex-direction: column; text-align: center; }
+            .hero { min-height: auto; }
+            .hero-inner { padding: clamp(50px, 8vh, 80px) 0; }
+            .hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); }
+            .hero-sub { font-size: 0.9rem; }
+            .hero-badge { font-size: 0.6rem; padding: 6px 14px; margin-bottom: 18px; }
+            .section { padding: clamp(36px, 6vw, 70px) 0; }
+            .section-title { font-size: clamp(1.4rem, 5vw, 2.2rem) !important; margin-bottom: 10px; }
+            .section-desc { font-size: 0.88rem; margin-bottom: 28px; }
+            /* Pricing: 2 columnas compactas */
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+                margin-top: 20px !important;
+            }
+            .price-card { padding: 16px 10px !important; }
+            .price-card .price-amount { font-size: 1.5rem !important; }
+            .price-card .price-payment { font-size: 0.62rem; padding-bottom: 10px; margin-bottom: 10px; }
+            .price-features li { font-size: 0.7rem !important; padding: 5px 0 !important; }
+            .price-cta { padding: 10px !important; font-size: 0.72rem !important; }
+            .price-tag { font-size: 0.55rem !important; padding: 4px 10px !important; }
+            /* Monthly: 2 columnas */
+            .monthly-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                margin-top: 20px !important;
+            }
+            .monthly-card { padding: 14px 10px !important; }
+            .monthly-card h4 { font-size: 0.82rem !important; }
+            .monthly-price { font-size: 1.1rem !important; margin-bottom: 10px !important; }
+            .monthly-card li { font-size: 0.65rem !important; }
+            /* Problems: 2 columnas */
+            .problem-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                margin-top: 20px !important;
+            }
+            .problem-card { padding: 16px !important; }
+            .problem-card .num { font-size: 2rem !important; }
+            .problem-card h4 { font-size: 0.88rem !important; }
+            .problem-card p { font-size: 0.72rem !important; }
+            /* Autofac banner */
+            .autofac-banner { padding: 18px !important; gap: 14px !important; }
+            .autofac-banner h3 { font-size: 0.95rem !important; }
+            .autofac-banner p { font-size: 0.75rem !important; }
+            /* CTA */
+            .cta-section { padding: 40px 16px !important; }
+            .cta-section h2 { font-size: 1.4rem !important; }
+            .btn-wa { padding: 14px 24px !important; font-size: 0.8rem !important; }
+        }
+        @media (max-width: 480px) {
+            /* Mantener 2 columnas en pricing/monthly incluso en móviles pequeños */
+            .pricing-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+            .price-card { padding: 12px 8px !important; }
+            .price-card .price-amount { font-size: 1.3rem !important; }
+            .price-features li { font-size: 0.62rem !important; }
+            .monthly-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+            .problem-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+            .section-title { font-size: clamp(1.2rem, 5vw, 1.8rem) !important; }
+        } .autofac-banner { flex-direction:column; text-align:center; } }
+
+        /* ══════ 2026 STANDARDIZED PRICING ══════ */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; margin-top: 40px; }
+        .price-card { background: #fff; border: 1px solid #E2EDF5; border-radius: var(--radius); padding: 32px 24px; transition: all 0.4s var(--ease); position: relative; display: flex; flex-direction: column; text-align: left; }
+        .price-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,90,156,0.10); border-color: var(--primary); }
+        .price-card.featured { border: 2px solid var(--primary); background: linear-gradient(165deg, #fff 0%, var(--primary-soft) 100%); }
+        .price-tag { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; font-size: 0.65rem; font-weight: 800; padding: 6px 18px; border-radius: 100px; letter-spacing: 1px; white-space: nowrap; z-index: 10; box-shadow: 0 4px 15px rgba(0,90,156,0.3); }
+        .price-tier { font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .price-amount { font-size: 2.2rem; font-weight: 800; color: var(--dark); margin-bottom: 4px; display: flex; align-items: baseline; gap: 4px; }
+        .price-amount span { font-size: 0.85rem; color:var(--text-muted); font-weight: 400; }
+        .price-payment { font-size: 0.72rem; color:var(--text-muted); margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #EEF4FB; }
+        .price-features { list-style: none; margin-bottom: 25px; flex-grow: 1; }
+        .price-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.8rem; color: var(--ink); padding: 7px 0; border-bottom: 1px solid #F5F9FE; text-align: left; }
+        .price-features li i { color: var(--primary); flex-shrink: 0; margin-top: 3px; }
+        .price-cta { width: 100%; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; text-align: center; text-decoration: none; transition: all 0.3s var(--ease); border: none; cursor: pointer; display: block; letter-spacing: 1px; text-transform: uppercase; }
+        .cta-standard { background: var(--primary-soft); color: var(--primary); }
+        .cta-primary { background: var(--dark); color: #fff; }
+        .cta-blue { background: var(--primary); color: #fff; }
+        .price-justify { font-size: 0.72rem; color:var(--text-muted); background: rgba(0,90,156,0.04); padding: 12px; border-radius: 10px; margin-top: 15px; line-height: 1.5; border-left: 3px solid var(--accent); }
+        .price-justify strong { color: var(--primary); }
+
+        /* ══════ MONTHLY SERVICES ══════ */
+        .monthly-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; }
+        .monthly-card { background: #fff; border: 1px solid #E2EDF5; border-radius: var(--radius); padding: 30px; transition: all 0.3s var(--ease); text-align: left; }
+        .monthly-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,90,156,0.07); }
+        .monthly-icon { color: var(--primary); margin-bottom: 15px; display: block; }
+        .monthly-card h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+        .monthly-price { font-size: 1.5rem; font-weight: 800; color: var(--dark); margin-bottom: 15px; }
+        .monthly-price span { font-size: 0.85rem; color:var(--text-muted); font-weight: 400; }
+        .monthly-card ul { list-style: none; }
+        .monthly-card li { font-size: 0.85rem; color: var(--text-muted); padding: 5px 0; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+        .monthly-card li i { color: var(--primary); font-size: 0.8rem; margin-top: 4px; }
+
+        .reveal { opacity:0; transform:translateY(30px); transition:all 0.7s var(--ease); }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+
+        body { background-color: var(--bg); color: var(--text); font-family: var(--font-main); }
+        h1, h2, h3, h4, .section-title { font-family: var(--font-head); }
+        .bento-card, .price-card, .problem-card, .monthly-card { background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); }
+        .bento-card, .price-card { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .btn-wa, .hero-cta, .price-cta { border-radius: var(--radius-btn) !important; }
+
+/* ══════ GNOSIS PREMIUM INTERACTIVITY & PDF ENGINE OVERRIDES ══════ */
+        
+        /* Premium Hover States & Magnetism */
+        .bento-card, .price-card, .problem-card, .monthly-card, .autofac-banner {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s ease-out !important;
+        }
+        
+        .bento-card:hover, .problem-card:hover, .monthly-card:hover {
+            transform: translateY(-6px) !important;
+            box-shadow: 0 20px 40px rgba(0,90,156,0.10) !important;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-10px) !important;
+            box-shadow: 0 30px 60px rgba(0,90,156,0.12) !important;
+            z-index: 5;
+        }
+
+        /* Buttons Interactivity */
+        .hero-cta, .btn-wa, .price-cta {
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-cta:hover, .btn-wa:hover, .price-cta:hover {
+            transform: translateY(-3px) scale(1.02) !important;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+            filter: brightness(1.05);
+        }
+
+        .hero-cta::after, .btn-wa::after, .price-cta::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            transition: 0.6s;
+        }
+        
+        .hero-cta:hover::after, .btn-wa:hover::after, .price-cta:hover::after {
+            left: 150%;
+        }
+
+        /* Typography Flow Standard */
+        .section-title { font-size: clamp(2rem, 4vw, 3.2rem) !important; line-height: 1.15 !important; }
+        .bento-card h3 { font-size: clamp(1.1rem, 2vw, 1.4rem) !important; line-height: 1.3 !important; }
+        .bento-stat { font-size: clamp(2.5rem, 5vw, 4rem) !important; line-height: 1 !important; }
+
+        /* ══════ A4 PERFECT PRINT ENGINE ══════ */
+        @media print {
+            @page { 
+                size: A4; 
+                margin: 0; 
+            }
+            body { 
+                margin: 0; 
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important; 
+                height: 100%;
+            }
+            
+            .reveal { 
+                opacity: 1 !important; 
+                transform: none !important; 
+                transition: none !important; 
+            }
+            
+            section { 
+                page-break-after: always !important; 
+                break-after: page !important; 
+                padding: 15mm 15mm !important;
+                display: block !important;
+                height: 297mm !important;
+                width: 210mm !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+            
+            .hero {
+                display: flex !important; 
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+                text-align: center !important;
+                padding: 20mm !important;
+            }
+            
+            .bento, .problem-grid, .pricing-grid, .monthly-grid { 
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 5mm !important; 
+                margin: 0 !important;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+                grid-auto-rows: max-content !important;
+            }
+
+            .bento-card, .problem-card, .price-card, .monthly-card, .autofac-banner { 
+                page-break-inside: avoid !important; 
+                break-inside: avoid !important;
+                margin-bottom: 0 !important;
+                padding: 10pt !important;
+                border: 1px solid rgba(0,0,0,0.1) !important;
+            }
+
+            .bento-card.span-8, .bento-card.span-6, .bento-card.span-4 {
+                grid-column: span 1 !important;
+            }
+
+            .section-title { font-size: 24pt !important; margin-bottom: 5mm !important; }
+            .section-desc { font-size: 11pt !important; margin-bottom: 8mm !important; }
+            .price-amount { font-size: 18pt !important; }
+            .price-card h4 { font-size: 10pt !important; }
+            .price-features li { font-size: 8pt !important; margin-bottom: 2pt !important; padding: 2pt 0 !important; }
+            
+            .cta-section { page-break-after: avoid !important; break-after: avoid !important; height: auto !important; padding: 10mm !important; }
+            .footer-mini { page-break-before: avoid !important; break-before: avoid !important; }
+            .btn-wa { display: none !important; }
+        }
+
+</style><!-- ══ PREMIUM OVERRIDES ══ -->
+</head>
+<body>
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <div class="hero-inner wrap">
+            <div class="hero-badge"><i data-lucide="stethoscope" size="14"></i> EXCLUSIVO PARA CLÍNICAS EN COLOMBIA</div>
+            <h1>Pacientes agendando solos<br>mientras tú <span>consultas.</span></h1>
+            <p class="hero-sub">Domina el mercado médico en Bogotá, Medellín o Cali. Agenda inteligente, expedientes digitales y pagos automáticos para odontólogos y médicos especialistas de alta gama en Colombia.</p>
+            <a href="https://demo-consultorio-medico.pages.dev/" target="_blank" class="hero-cta" style="background:var(--accent); color:var(--dark);">Ver Demo en Vivo <i data-lucide="external-link" size="16"></i></a>
+            <a href="#solucion" class="hero-cta" style="background:var(--primary); color:#fff; border:1px solid var(--accent);">Ver cómo funciona <i data-lucide="arrow-down" size="16"></i></a>
+        </div>
+    </section>
+
+    <!-- ═══ PROBLEMAS ═══ -->
+    <section class="section problem-section">
+        <div class="wrap">
+            <div class="section-label reveal">El diagnóstico del problema</div>
+            <h2 class="section-title reveal">¿Por qué tu clínica pierde<br>pacientes en Colombia?</h2>
+            <div class="problem-grid">
+                <div class="problem-card reveal">
+                    <div class="num">01</div>
+                    <h4>Agenda saturada por WhatsApp</h4>
+                    <p>En el mercado colombiano, la inmediatez es clave. Si no respondes un festivo o fuera de horario, el paciente se va con la clínica que permite agendar con 1-clic.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="num">02</div>
+                    <h4>Sin presencia digital de autoridad</h4>
+                    <p>El paciente premium busca "mejor odontólogo" o "especialista" y elige al que proyecta mayor tecnología. Un perfil genérico no justifica honorarios de alta especialidad.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="num">03</div>
+                    <h4>Pérdida por citas incumplidas</h4>
+                    <p>Sin un sistema de compromiso digital (anticipo del 30%), el tiempo muerto de los especialistas e instrumentación genera pérdidas ocultas masivas cada mes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SOLUCIÓN (BENTO) ═══ -->
+    <section class="section" id="solucion">
+        <div class="wrap">
+            <div class="section-label reveal">El tratamiento digital</div>
+            <h2 class="section-title reveal">Tu clínica operando al 100%<br>en las principales ciudades</h2>
+            <div class="bento">
+                <div class="bento-card span-8 navy reveal">
+                    <div class="bento-icon"><i data-lucide="calendar-check" size="26"></i></div>
+                    <h3>Agenda Digital → Anticipo Automático del 30%</h3>
+                    <p>Integración total para que el paciente pague su reserva desde el celular. Tú recibes la confirmación organizada por WhatsApp. Cero llamadas perdidas. Cero cancelaciones sin compromiso.</p>
+                </div>
+                <div class="bento-card span-4 yellow reveal">
+                    <div class="bento-stat">40%</div>
+                    <div style="font-size:0.85rem; font-weight:700;">Incremento promedio en captación de pacientes nuevos de alta gama.</div>
+                </div>
+                <div class="bento-card span-6 ice reveal">
+                    <div class="bento-icon"><i data-lucide="folder-heart" size="24"></i></div>
+                    <h3>Expedientes Clínicos Digitales</h3>
+                    <p>Control total de tu clínica: historial, recetas y seguimiento desde la nube. Todo centralizado bajo estándares de seguridad internacional.</p>
+                </div>
+                <div class="bento-card span-6 light reveal">
+                    <div class="bento-icon"><i data-lucide="shield-check" size="24"></i></div>
+                    <h3>Autoridad Tecnológica Gnosis</h3>
+                    <p>Un ecosistema que proyecta que tu consultorio es el más avanzado del sector, justificando el valor de tus tratamientos especializados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══ DEMO ═══ -->
+    <section class="section" style="background:var(--light); text-align:center;">
+        <div class="wrap">
+            <div class="section-label reveal">Demo en vivo</div>
+            <h2 class="section-title reveal" style="max-width:600px; margin:0 auto 15px;">Navega como paciente real</h2>
+            <p class="section-desc reveal" style="margin:0 auto 35px;">Agenda una cita, explora las especialidades y prueba el portal de facturación. Exactamente lo que verá tu paciente en Colombia.</p>
+            <a href="https://demo-consultorio-medico.pages.dev/" target="_blank" class="hero-cta reveal" style="background:var(--dark); color:#fff; display:inline-flex;">
+                Probar Demo Médica <i data-lucide="external-link" size="16"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══ PAQUETES ═══ -->
+    <section class="section">
+        <div class="wrap">
+            <div class="section-label reveal">Inversión (COP)</div>
+            <h2 class="section-title reveal">Paquetes para clínicas en Colombia</h2>
+            
+            <div class="pricing-grid">
+                <!-- PAQUETE 1 -->
+                <div class="price-card reveal">
+                    <div class="price-tier" style="margin-bottom:12px; font-weight:800; color:var(--primary);"><i data-lucide="rocket" size="16"></i> Consultorio Digital</div>
+                    <div class="price-amount" style="font-size:2.2rem; margin-bottom:5px; color:var(--dark);">$945,000 <span>COP</span></div>
+                    <div class="price-payment" style="font-size:0.8rem; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">Pago único · Entrega en 4 días</div>
+                    <ul class="price-features" style="font-size:0.9rem;">
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Multi-Sección:</strong> Hasta 4 secciones</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Botón inteligente a WhatsApp Business</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Diseño 100% mobile premium</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Mapa interactivo y horarios</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Hosting gratuito de por vida</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Soporte técnico especializado</li>
+                    </ul>
+                    <div class="price-justify" style="margin-top:auto; font-size:0.72rem; padding:10px; background:rgba(0,0,0,0.03); border-radius:6px;"><strong>Nota:</strong> Cliente solo asume dominio anual (~$100.000 COP).</div>
+                    <a href="https://wa.me/5215574834022?text=Me%20interesa%20el%20paquete%20Consultorio%20Digital%20Colombia" class="price-cta cta-standard" style="margin-top:20px; display:block; padding:15px; text-align:center; background:var(--light); color:var(--dark); text-decoration:none; font-weight:700; border-radius:8px;">Solicitar Plan →</a>
+                </div>
+
+                <!-- PAQUETE 2 -->
+                <div class="price-card featured reveal" style="border:2px solid var(--primary);">
+                    <div class="price-tag" style="background:var(--primary); color:#fff; padding:6px 14px; border-radius:100px; font-size:0.65rem;">⭐ MÁS POPULAR</div>
+                    <div class="price-tier" style="margin-bottom:12px; font-weight:800; color:var(--primary);"><i data-lucide="zap" size="16"></i> Clínica Pro Machine</div>
+                    <div class="price-amount" style="font-size:2.2rem; margin-bottom:5px; color:var(--dark);">$1,575,000 <span>COP</span></div>
+                    <div class="price-payment" style="font-size:0.8rem; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">Pago único · Entrega en 10 días</div>
+                    <ul class="price-features" style="font-size:0.9rem;">
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Todo el Consultorio Digital, más:</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Agenda Inteligente 24/7</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Cobro de Anticipo 30%</strong> integrado</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Admin Dashboard de Citas y Caja</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Galería de Casos de Éxito</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Dominio .com/.co GRATIS 1 año</li>
+                    </ul>
+                    <a href="https://wa.me/5215574834022?text=Me%20interesa%20el%20paquete%20Cl%C3%ADnica%20Pro%20Colombia" class="price-cta cta-blue" style="margin-top:20px; display:block; padding:15px; text-align:center; background:var(--primary); color:#fff; text-decoration:none; font-weight:700; border-radius:8px;">Elegir Plan Pro →</a>
+                </div>
+
+                <!-- PAQUETE 3 -->
+                <div class="price-card reveal">
+                    <div class="price-tier" style="margin-bottom:12px; font-weight:800; color:var(--primary);"><i data-lucide="crown" size="16"></i> Embudo Titanium</div>
+                    <div class="price-amount" style="font-size:2.2rem; margin-bottom:5px; color:var(--dark);">$3,045,000 <span>COP</span></div>
+                    <div class="price-payment" style="font-size:0.8rem; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">Pago único · Entrega en 3 semanas</div>
+                    <ul class="price-features" style="font-size:0.9rem;">
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Base de Clínica Pro, más:</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> <strong>Expedientes Digitales Completos</strong></li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Recordatorios por WhatsApp 24h/1h</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> Multi-especialista y Turnería</li>
+                        <li style="margin-bottom:8px;"><i data-lucide="check" size="14" style="color:var(--primary); margin-right:8px;"></i> SEO Médico Local Avanzado</li>
+                    </ul>
+                    <a href="https://wa.me/5215574834022?text=Me%20interesa%20el%20paquete%20Titanium%20Colombia" class="price-cta" style="margin-top:20px; display:block; padding:15px; text-align:center; background:var(--dark); color:#fff; text-decoration:none; font-weight:700; border-radius:8px;">Plan Titanium →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ MÓDULOS A LA CARTA COP ═══ -->
+    <section class="section" style="background:var(--light);">
+        <div class="wrap">
+            <div class="reveal" style="padding: 30px; background: #fff; border-radius: var(--radius); border: 1px solid #E2EDF5; box-shadow: 0 10px 30px rgba(0,90,156,0.04);">
+                <div class="section-label" style="text-align:center; font-weight:800; color:var(--primary); margin-bottom:10px;">ARMA TU ECOSISTEMA A LA CARTA</div>
+                <h3 style="text-align:center; font-family:var(--display); font-size:2rem; margin-bottom:30px; color:var(--dark);">Módulos Individuales</h3>
+                
+                <div style="overflow-x:auto;">
+                    <table style="width:100%; border-collapse: collapse; font-size:0.9rem; text-align:left;">
+                        <thead>
+                            <tr style="border-bottom:2px solid var(--primary); color:var(--dark); font-weight:800;">
+                                <th style="padding:15px;">Módulo Tecnológico</th>
+                                <th style="padding:15px; white-space:nowrap;">Costo Individual COP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid #E2EDF5;"><td style="padding:15px;">Diseño Multi-Page y Protocolos de Seguridad</td><td style="padding:15px; font-weight:700; color:var(--dark);">$735.000</td></tr>
+                            <tr style="border-bottom:1px solid #E2EDF5;"><td style="padding:15px;">Agenda Digital Live + Anticipo 30% en Web</td><td style="padding:15px; font-weight:700; color:var(--dark);">$945.000</td></tr>
+                            <tr style="border-bottom:1px solid #E2EDF5;"><td style="padding:15px;">Expedientes Clínicos Digitales e Historial</td><td style="padding:15px; font-weight:700; color:var(--dark);">$735.000</td></tr>
+                            <tr style="border-bottom:1px solid #E2EDF5;"><td style="padding:15px;">Backend Autenticación Login Administrador</td><td style="padding:15px; font-weight:700; color:var(--dark);">$525.000</td></tr>
+                            <tr style="border-bottom:1px solid #E2EDF5;"><td style="padding:15px;">Bot de Recordatorios Automáticos WhatsApp</td><td style="padding:15px; font-weight:700; color:var(--dark);">$525.000</td></tr>
+                            <tr style="border-bottom:1px solid #E2EDF5;"><td style="padding:15px;">PWA Clínica-App (App instalable celular)</td><td style="padding:15px; font-weight:700; color:var(--dark);">$1.050.000</td></tr>
+                            <tr style="background:rgba(0,90,156,0.04);"><td style="padding:15px; font-weight:800; color:var(--dark);">AHORRO AL COMPRAR POR PIEZAS:</td><td style="padding:15px; font-weight:800; color:var(--primary);">> $7.560.000 COP</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SERVICIOS RECURRENTES COP ═══ -->
+    <section class="section">
+        <div class="wrap">
+            <div class="section-label reveal">Continuidad</div>
+            <h2 class="section-title reveal">Continuidad Tecnológica (COP)</h2>
+            <div class="monthly-grid">
+                <div class="monthly-card reveal">
+                    <div class="monthly-icon"><i data-lucide="ticket" size="32"></i></div>
+                    <h4>Ticket Express</h4>
+                    <div class="monthly-price">$37.590 <span>COP</span></div>
+                    <p style="font-size:0.8rem; color:var(--text-muted);">Ajuste técnico puntual único.</p>
+                </div>
+                <div class="monthly-card reveal">
+                    <div class="monthly-icon"><i data-lucide="shield-check" size="32"></i></div>
+                    <h4>Plan Vitalidad</h4>
+                    <div class="monthly-price">$60.900 <span>COP / mes</span></div>
+                    <p style="font-size:0.8rem; color:var(--text-muted);">Monitoreo y cambios textuales.</p>
+                </div>
+                <div class="monthly-card reveal">
+                    <div class="monthly-icon"><i data-lucide="radio" size="32"></i></div>
+                    <h4>Omnicanalidad</h4>
+                    <div class="monthly-price">$100.800 <span>COP / mes</span></div>
+                    <p style="font-size:0.8rem; color:var(--text-muted);">Alertas bots y envíos masivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA FINAL ═══ -->
+    <section class="cta-section">
+        <h2>Domina la medicina digital en Colombia</h2>
+        <p>Sesión estratégica de 15 minutos sin costo sobre tu consultorio.</p>
+        <a href="https://wa.me/5215574834022?text=Hola%2C%20quiero%20una%20consulta%20estrat%C3%A9gica%20para%20mi%20cl%C3%ADnica%20en%20Colombia" class="btn-wa" target="_blank">
+            <i data-lucide="message-circle" size="20"></i> AGENDAR POR WHATSAPP
+        </a>
+    </section>
+    <div class="footer-mini">© 2026 Gnosis Enterprise Colombia · Ingeniería · Marketing · Análisis</div>
+
+    <script>
+        lucide.createIcons();
+        const obs = new IntersectionObserver(e => {
+            e.forEach(t => { if (t.isIntersecting) t.target.classList.add('visible') })
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>

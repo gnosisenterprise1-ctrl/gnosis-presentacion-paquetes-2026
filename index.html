@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gnosis Web — Sistemas de Captación de Clientes 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .active-niche {
+      background: rgba(0, 255, 255, 0.05) !important;
+      border: 1px solid var(--color-cyan) !important;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease !important;
+    }
+    .active-niche:hover {
+      background: rgba(0, 255, 255, 0.15) !important;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 20px rgba(0,255,255,0.2) !important;
+    }
+    .niche-badge {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.7rem;
+      background: var(--color-cyan);
+      color: #000;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+    .switch-btn:hover {
+        color: #fff !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- CURRENCY SWITCHER -->
+<div class="currency-switch-container" style="position:fixed; top:20px; right:20px; z-index:9999; display:flex; background:rgba(10,15,25,0.8); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.1); border-radius:30px; padding:5px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+    <a href="#" class="switch-btn active" style="padding:8px 15px; border-radius:20px; color:#fff; text-decoration:none; font-weight:600; font-size:0.9rem; background:rgba(255,255,255,0.1);">🇲🇽 MXN</a>
+    <a href="Colombia/index.html" class="switch-btn" style="padding:8px 15px; border-radius:20px; color:rgba(255,255,255,0.6); text-decoration:none; font-weight:600; font-size:0.9rem; transition:0.3s;">🇨🇴 COP</a>
+</div>
+
+
+<!-- ============ SLIDE 1: PORTADA ============ -->
+<section class="slide slide-cover" id="slide-1">
+  <div class="cover-particles" id="particles"></div>
+  <div class="cover-content">
+    <div class="cover-badge"><i class="fa-solid fa-bolt"></i> PRESENTACIÓN ESTRATÉGICA 2026</div>
+    <h1 class="cover-title">
+      <span class="cover-line1">Sistemas de</span>
+      <span class="cover-line2">Captación de <em>Clientes</em></span>
+    </h1>
+    <div class="cover-divider"></div>
+    <p class="cover-sub">Paquetes estratégicos diseñados para convertir visitantes en clientes reales a través de ecosistemas digitales de alto rendimiento.</p>
+    <div class="cover-meta">
+      <span><i class="fa-solid fa-shield-halved"></i> Seguridad</span>
+      <span><i class="fa-solid fa-bolt"></i> Rapidez</span>
+      <span><i class="fa-solid fa-chart-line"></i> Eficiencia</span>
+      <span><i class="fa-solid fa-check-double"></i> 100% Cumplimiento</span>
+    </div>
+    <div class="cover-brand">
+      <div class="brand-logo">GNOSIS</div>
+      <div class="brand-tagline">WEB ENGINEERING — MÉRIDA, YUC.</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- ============ SLIDE 2: QUIÉNES SOMOS ============ -->
+<section class="slide slide-about" id="slide-2">
+  <div class="slide-inner">
+    <div class="section-chip chip-cyan"><i class="fa-solid fa-rocket"></i> QUIÉNES SOMOS</div>
+    <h2 class="sec-title">No vendemos páginas web.<br><span class="gradient-text">Vendemos máquinas de generar clientes.</span></h2>
+    <p class="sec-desc">Somos un estudio de ingeniería web en Mérida, Yucatán, especializado en crear ecosistemas digitales que captan, convierten y retienen clientes para negocios locales y nacionales.</p>
+    
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Plantillas Premium por Nicho</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Nichos de Mercado Dominados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">400+</div>
+        <div class="stat-label">Prospectos en Base de Datos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Captación Automatizada</div>
+      </div>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h4>Seguridad Blindada</h4>
+        <p>Firebase Security Rules, reCAPTCHA v3, sanitización XSS, bloqueo geográfico CORS. Tu negocio y datos 100% protegidos.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-gauge-high"></i></div>
+        <h4>Velocidad Extrema</h4>
+        <p>Hosting CDN global (Cloudflare/Netlify). Carga en menos de 1.5 segundos en cualquier celular y sin pagar hosting mensual.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h4>Eficiencia Comprobada</h4>
+        <p>Cada elemento diseñado para convertir: botones WhatsApp, formularios inteligentes, SEO local y catálogos interactivos.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h4>Cumplimiento Total</h4>
+        <p>50% anticipo / 50% a entrega. Tiempos exactos. Sin sorpresas. Sin letras chiquitas. Garantía de satisfacción.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3: QUÉ OFRECEMOS ============ -->
+<section class="slide slide-services" id="slide-3">
+  <div class="slide-inner">
+    <div class="section-chip chip-purple"><i class="fa-solid fa-cube"></i> NUESTRO ARSENAL</div>
+    <h2 class="sec-title">Todo lo que incluyen nuestros <span class="gradient-text">Sistemas de Captación</span></h2>
+    
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <h4>Landing Pages de Alto Impacto</h4>
+        <p>Diseño mobile-first con animaciones premium, optimizado para convertir visitantes en contactos de WhatsApp.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <h4>Sistema WhatsApp Integrado</h4>
+        <p>Botón flotante inteligente, formularios que envían datos estructurados y tracking de clics para medir resultados.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-store"></i></div>
+        <h4>Catálogos Digitales Interactivos</h4>
+        <p>Menús, productos y servicios con imágenes, precios y botón "Pedir por WhatsApp" sin comisiones de terceros.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h4>SEO Local Avanzado</h4>
+        <p>Optimización para aparecer en Google cuando busquen tu giro + zona. "Dentista en Caucel", "Mecánico 24h", etc.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <h4>Sistema de Citas y Reservas</h4>
+        <p>Formularios inteligentes que recogen servicio, fecha y hora, enviándolo estructurado listo para confirmar.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-database"></i></div>
+        <h4>CRM y Base de Datos</h4>
+        <p>Integración con HubSpot Free o Google Sheets para guardar cada lead captado y nunca perder un prospecto.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-chart-pie"></i></div>
+        <h4>Analytics y Reportes</h4>
+        <p>Google Analytics configurado con reportes mensuales de visitantes, fuentes de tráfico y conversiones.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+        <h4>Bot WhatsApp & Automatización</h4>
+        <p>Respuestas automáticas, menús interactivos y sistema de reseñas 5 estrellas para Google Maps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4: NICHOS ============ -->
+<section class="slide slide-niches" id="slide-4">
+  <div class="slide-inner">
+    <div class="section-chip chip-gold"><i class="fa-solid fa-crosshairs"></i> NICHOS QUE DOMINAMOS</div>
+    <h2 class="sec-title">Demos premium listos para <span class="gradient-text">cada industria</span></h2>
+    <p class="sec-desc">15 plantillas funcionales diseñadas. <br><strong style="color:var(--color-cyan);">Haz clic en los nichos habilitados para ver la presentación especializada.</strong></p>
+    
+    <div class="niches-grid">
+      <a href="Presentaciones_Nichos/11_Consultorios_Medicos.html" target="_blank" class="niche-tag active-niche" style="text-decoration:none;"><i class="fa-solid fa-stethoscope"></i> Clínicas y Consultorios <span class="niche-badge">Ver Demo</span></a>
+      <a href="Presentaciones_Nichos/10_Clinicas_Dentales_Premium.html" target="_blank" class="niche-tag active-niche" style="text-decoration:none;"><i class="fa-solid fa-tooth"></i> Clínicas Dentales <span class="niche-badge">Ver Demo</span></a>
+      <div class="niche-tag"><i class="fa-solid fa-utensils"></i> Restaurantes</div>
+      <div class="niche-tag"><i class="fa-solid fa-burger"></i> Food Trucks</div>
+      <div class="niche-tag"><i class="fa-solid fa-mug-hot"></i> Cafeterías</div>
+      <a href="Presentaciones_Nichos/02_Belleza_y_Estetica.html" target="_blank" class="niche-tag active-niche" style="text-decoration:none;"><i class="fa-solid fa-scissors"></i> Salones y Uñas <span class="niche-badge">Ver Demo</span></a>
+      <div class="niche-tag"><i class="fa-solid fa-cut"></i> Barberías</div>
+      <a href="Presentaciones_Nichos/12_Gimnasio_MMA.html" target="_blank" class="niche-tag active-niche" style="text-decoration:none;"><i class="fa-solid fa-dumbbell"></i> Gimnasios y MMA <span class="niche-badge">Ver Demo</span></a>
+      <div class="niche-tag"><i class="fa-solid fa-car"></i> Talleres Mecánicos</div>
+      <a href="Presentaciones_Nichos/06_Mascotas_y_Veterinaria.html" target="_blank" class="niche-tag active-niche" style="text-decoration:none;"><i class="fa-solid fa-paw"></i> Veterinarias <span class="niche-badge">Ver Demo</span></a>
+      <div class="niche-tag"><i class="fa-solid fa-screwdriver-wrench"></i> Ferreterías</div>
+      <a href="Presentaciones_Nichos/08_Boutiques_Ropa_Merida.html" target="_blank" class="niche-tag active-niche" style="text-decoration:none;"><i class="fa-solid fa-shirt"></i> Tienda de Ropa <span class="niche-badge">Ver Demo</span></a>
+      <div class="niche-tag"><i class="fa-solid fa-prescription-bottle-medical"></i> Farmacias</div>
+      <a href="Presentaciones_Nichos/09_Florerias.html" target="_blank" class="niche-tag active-niche" style="text-decoration:none;"><i class="fa-solid fa-seedling"></i> Florerías <span class="niche-badge">Ver Demo</span></a>
+      <div class="niche-tag"><i class="fa-solid fa-print"></i> Papelerías</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5: ANÁLISIS COMPETITIVO ============ -->
+<section class="slide slide-competition" id="slide-5">
+  <div class="slide-inner">
+    <div class="section-chip chip-red"><i class="fa-solid fa-chart-bar"></i> ANÁLISIS COMPETITIVO</div>
+    <h2 class="sec-title">Investigación de mercado: <span class="gradient-text">30 competidores analizados</span></h2>
+    <p class="sec-desc">15 agencias en Mérida, Yucatán + 15 agencias nacionales. Así se posiciona Antigravity.</p>
+    
+    <div class="comp-section">
+      <h3 class="comp-subtitle"><i class="fa-solid fa-map-marker-alt"></i> Competidores en Mérida, Yucatán</h3>
+      <div class="comp-table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Agencia</th>
+              <th>Paquete Básico</th>
+              <th>Paquete Pro</th>
+              <th>Paq. Premium</th>
+              <th>Diferenciador</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Vexus Agency</strong></td><td>$8,500</td><td>$15,000</td><td>Cotización</td><td>UX/UI, MSI 6 meses</td></tr>
+            <tr><td><strong>Mayab Growth</strong></td><td>Cotización</td><td>Cotización</td><td>Cotización</td><td>Consultoría, BI, Fractional CMO</td></tr>
+            <tr><td><strong>Cotoweb</strong></td><td>$6,000</td><td>$12,000</td><td>$25,000+</td><td>E-commerce, hosting propio</td></tr>
+            <tr><td><strong>Códice Digital</strong></td><td>Cotización</td><td>Cotización</td><td>Cotización</td><td>Branding, Meta Ads</td></tr>
+            <tr><td><strong>Navegantes</strong></td><td>Cotización</td><td>Cotización</td><td>Cotización</td><td>12+ años, campañas integrales</td></tr>
+            <tr><td><strong>WebMérida Pro</strong></td><td>$5,500</td><td>$12,000</td><td>$20,000</td><td>WordPress, hosting incluido</td></tr>
+            <tr><td><strong>Digital Mérida</strong></td><td>$4,500</td><td>$10,000</td><td>$18,000</td><td>SEO local, Google Ads</td></tr>
+            <tr><td><strong>Publimack del Mayab</strong></td><td>$5,000</td><td>$10,000</td><td>Cotización</td><td>Impresión + digital</td></tr>
+            <tr><td><strong>Aloha Creativos</strong></td><td>$6,500</td><td>$14,000</td><td>$22,000</td><td>Branding completo</td></tr>
+            <tr><td><strong>Digitalina Agency</strong></td><td>$7,000</td><td>$15,000</td><td>Cotización</td><td>SEO técnico, analytics</td></tr>
+            <tr><td><strong>Somos Maya</strong></td><td>$8,000/mes</td><td>$12,000/mes</td><td>$20,000/mes</td><td>Modelo mensual recurrente</td></tr>
+            <tr><td><strong>Pag. Web en Mérida</strong></td><td>$4,000</td><td>$8,500</td><td>$15,000</td><td>Precios económicos</td></tr>
+            <tr><td><strong>Publica Mi Empresa</strong></td><td>$3,500</td><td>$8,000</td><td>$14,000</td><td>Pymes/micro-empresas</td></tr>
+            <tr><td><strong>Web Hosting Mérida</strong></td><td>$5,000</td><td>$10,000</td><td>$18,000</td><td>Hosting + dominio bundle</td></tr>
+            <tr><td><strong>Marketing LTV</strong></td><td>$6,000</td><td>$12,000</td><td>$20,000+</td><td>Estrategia de contenido</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp-section">
+      <h3 class="comp-subtitle"><i class="fa-solid fa-flag"></i> Competidores Nacionales</h3>
+      <div class="comp-table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Agencia</th>
+              <th>Paquete Básico</th>
+              <th>Paquete Pro</th>
+              <th>Paq. Premium</th>
+              <th>Diferenciador</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>MercaTech (CDMX)</strong></td><td>$8,000</td><td>$18,000</td><td>$35,000+</td><td>15+ años, WordPress/Joomla</td></tr>
+            <tr><td><strong>Clico (CDMX)</strong></td><td>$10,000</td><td>$20,000</td><td>$40,000+</td><td>Embudos + CRM avanzado</td></tr>
+            <tr><td><strong>Escalable Digital</strong></td><td>Cotización</td><td>Cotización</td><td>Cotización</td><td>RevOps, ML, metodología SHERPA</td></tr>
+            <tr><td><strong>AztecBrain</strong></td><td>$7,500</td><td>$15,000</td><td>$30,000</td><td>IA + automatización</td></tr>
+            <tr><td><strong>IsabelWeb</strong></td><td>$5,000</td><td>$12,000</td><td>$25,000</td><td>WordPress especializado</td></tr>
+            <tr><td><strong>BIM Soluciones</strong></td><td>$8,000</td><td>$18,000</td><td>$35,000</td><td>Consultoría integral</td></tr>
+            <tr><td><strong>SEO Top Secret</strong></td><td>$6,000</td><td>$15,000</td><td>$30,000</td><td>SEO orgánico especializado</td></tr>
+            <tr><td><strong>Leadsales</strong></td><td>$499/mes</td><td>$999/mes</td><td>Cotización</td><td>CRM WhatsApp nativo</td></tr>
+            <tr><td><strong>Cocktail Marketing</strong></td><td>$9,000</td><td>$20,000</td><td>$45,000</td><td>Inbound marketing</td></tr>
+            <tr><td><strong>Improvitz</strong></td><td>$7,000</td><td>$16,000</td><td>$32,000</td><td>Diseño + performance</td></tr>
+            <tr><td><strong>Jamlo Digital</strong></td><td>$6,500</td><td>$14,000</td><td>$28,000</td><td>Estrategia omnicanal</td></tr>
+            <tr><td><strong>Dinamiza Digital</strong></td><td>$5,500</td><td>$12,000</td><td>$22,000</td><td>Landing pages especializadas</td></tr>
+            <tr><td><strong>Tuatara Agencia</strong></td><td>$8,000</td><td>$18,000</td><td>$35,000</td><td>Partner certificado HubSpot</td></tr>
+            <tr><td><strong>DosDoCe</strong></td><td>$7,000</td><td>$15,000</td><td>$30,000</td><td>Inbound + contenido</td></tr>
+            <tr><td><strong>Asterism (MTY)</strong></td><td>$9,000</td><td>$20,000</td><td>$40,000+</td><td>Lead gen + performance ads</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp-insight">
+      <div class="insight-card">
+        <h4><i class="fa-solid fa-lightbulb"></i> Hallazgo Clave del Mercado</h4>
+        <div class="insight-grid">
+          <div class="insight-item">
+            <span class="insight-num">$5,500 - $8,500</span>
+            <span class="insight-label">Promedio Básico (Mérida)</span>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">$10,000 - $15,000</span>
+            <span class="insight-label">Promedio Profesional (Mérida)</span>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">$7,000 - $10,000</span>
+            <span class="insight-label">Promedio Básico (Nacional)</span>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">$15,000 - $20,000</span>
+            <span class="insight-label">Promedio Profesional (Nacional)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6: DIFERENCIADORES ============ -->
+<section class="slide slide-diff" id="slide-6">
+  <div class="slide-inner">
+    <div class="section-chip chip-green"><i class="fa-solid fa-trophy"></i> VENTAJA COMPETITIVA</div>
+    <h2 class="sec-title">Lo que nos hace <span class="gradient-text">imbatibles</span></h2>
+    
+    <div class="diff-grid">
+      <div class="diff-card diff-card-hero">
+        <div class="diff-badge">DIFERENCIADOR #1</div>
+        <h3>$0 en Hosting Mensual</h3>
+        <p>Mientras la competencia cobra $500-$2,000/mes por hosting, nosotros usamos CDN de última generación (Cloudflare/Netlify) 100% gratis. El cliente solo paga su dominio (~$500/año).</p>
+        <div class="diff-vs">
+          <div class="diff-them"><span>Ellos:</span> $6,000 - $24,000/año en hosting</div>
+          <div class="diff-us"><span>Nosotros:</span> $0/año en hosting</div>
+        </div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-badge">DIFERENCIADOR #2</div>
+        <h3>Código Propio, No WordPress</h3>
+        <p>HTML/CSS/JS puro = velocidad extrema, sin plugins vulnerables, sin actualizaciones que rompan todo. El 90% de la competencia usa WordPress.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-badge">DIFERENCIADOR #3</div>
+        <h3>15 Demos Funcionales Listos</h3>
+        <p>No empezamos de cero. Tenemos demos premium por nicho que el cliente puede ver y tocar antes de pagar. La competencia muestra mockups estáticos.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-badge">DIFERENCIADOR #4</div>
+        <h3>WhatsApp como Centro de Todo</h3>
+        <p>Cada elemento del sitio está diseñado para generar un mensaje estructurado a WhatsApp. No solo un botón: toda la UX es un embudo hacia la venta.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-badge">DIFERENCIADOR #5</div>
+        <h3>Blindaje y Ciberseguridad</h3>
+        <p>Bases de datos encriptadas (Firebase Auth), 0 servidores expuestos (Serverless), y prevención anti-caídas (Cloudflare). Nivel bancario para tus datos.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-badge">DIFERENCIADOR #6</div>
+        <h3>Entrega en 4-10 Días (No Semanas)</h3>
+        <p>Gracias a nuestro sistema de demos pre-construidos, entregamos en tiempo récord. La competencia tarda 3-6 semanas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7: PAQUETES ============ -->
+<section class="slide slide-pricing" id="slide-7">
+  <div class="slide-inner">
+    <div class="section-chip chip-cyan"><i class="fa-solid fa-gem"></i> PAQUETES ESTRATÉGICOS</div>
+    <h2 class="sec-title">Elige tu <span class="gradient-text">Sistema de Captación</span></h2>
+    <p class="sec-desc">Precios basados en el valor que generan para tu negocio, no en horas de programación.</p>
+    
+    <div class="pricing-grid">
+      <!-- PAQUETE 1 -->
+      <div class="price-card" data-tier="starter">
+        <div class="price-tier">
+          <i class="fa-solid fa-rocket"></i>
+          <span>ESCAPARATE DIGITAL</span>
+        </div>
+        <div class="price-target">Salir del anonimato digital</div>
+        <div class="price-amount">
+          <span class="currency">$</span>
+          <span class="number">4,500</span>
+          <span class="period">MXN</span>
+        </div>
+        <div class="price-payment">Pago único · Entrega en 4 días</div>
+        
+        <div class="price-for">
+          <strong>Ideal para:</strong> Profesionales independientes, de oficios, consultorios pequeños y papelerías.
+        </div>
+        
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> <strong>Multi-Sección:</strong> Hasta 4 páginas internas</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Carrito Inteligente</strong> automático hacia WhatsApp</li>
+          <li><i class="fa-solid fa-check"></i> Diseño 100% mobile-first con animaciones premium</li>
+          <li><i class="fa-solid fa-check"></i> Botón flotante siempre persistente a WhatsApp</li>
+          <li><i class="fa-solid fa-check"></i> Integración nativa Google Maps y llamadas a un clic</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Hosting global Cloudflare gratis de por vida</strong></li>
+          <li><i class="fa-solid fa-check"></i> Blindaje anti-caídas DDoS y Certificado SSL</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Inlcuye 3 ocasiones</strong> de soporte técnico integral post-entrega</li>
+        </ul>
+        
+        <div class="price-conditions">
+          <p><strong>Condiciones:</strong> 50% anticipo, 50% a la entrega. Cliente solo paga dominio anual (~$500 MXN/año). Libre de rentas.</p>
+        </div>
+        
+        <div class="price-justify">
+          <strong>¿Por qué $4,500?</strong> Una agencia te cobra $5,500 por una landing page estática básica de 1 hoja. Aquí te llevas Multi-página asíncrona + Carrito a WA.
+        </div>
+        
+        <a href="https://wa.me/5215574834022?text=Hola,%20quiero%20empezar%20con%20el%20paquete%20ESCAPARATE%20DIGITAL." target="_blank" class="price-cta cta-starter" style="display:block; text-align:center; text-decoration:none;">Solicitar Este Paquete →</a>
+      </div>
+
+      <!-- PAQUETE 2 -->
+      <div class="price-card featured" data-tier="pro">
+        <div class="featured-ribbon">⭐ MÁS POPULAR — MEJOR VALOR</div>
+        <div class="price-tier">
+          <i class="fa-solid fa-bolt"></i>
+          <span>MÁQUINA DE VENTAS</span>
+        </div>
+        <div class="price-target">Tu asesor y gestor activo 24/7</div>
+        <div class="price-amount">
+          <span class="currency">$</span>
+          <span class="number">7,500</span>
+          <span class="period">MXN</span>
+        </div>
+        <div class="price-payment">Pago único · Entrega en 10 días</div>
+        
+        <div class="price-for">
+          <strong>Ideal para:</strong> Clínicas dentales, estéticas, spas, restaurantes, ferreterías rápidas y gimnasios compactos.
+        </div>
+        
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> <strong>Todas las funciones del Escaparate, más:</strong></li>
+          <li><i class="fa-solid fa-check"></i> <strong>Autenticación y Seguridad (Login):</strong> Motor de inicio de sesión con encriptación Firebase Auth.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Panel de Administrador Pro (CMS):</strong> Tú controlas colores, textos y visibilidad de precos 100% en vivo.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Agenda Interactiva Dual Simultánea:</strong> Sistema de reservas automatizado con pasarela de "apartados y cobros".</li>
+          <li><i class="fa-solid fa-check"></i> Alertas y tracking de notificaciones básicas por WA y email.</li>
+          <li><i class="fa-solid fa-check"></i> Tracking estadístico de rentabilidad y visitas activas.</li>
+          <li><i class="fa-solid fa-check"></i> Dominio web comercial .com o .com.mx gratis 1 año.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Incluye 5 ocasiones</strong> de soporte técnico post-entrega.</li>
+        </ul>
+        
+        <div class="price-conditions">
+          <p><strong>Condiciones:</strong> 50% anticipo, 50% entrega. Incorpora Bases de Datos Cloud activas.</p>
+        </div>
+        
+        <div class="price-justify">
+          <strong>¿Por qué $7,500?</strong> Un ecosistema dinámico con CMS Nativo sin trabas lo cobran arriba de $15K. Es nuestra mega oferta de mercado imbatible.
+        </div>
+        
+        <a href="https://wa.me/5215574834022?text=Hola,%20me%20interesa%20invertir%20en%20el%20paquete%20MÁQUINA%20DE%20VENTAS." target="_blank" class="price-cta cta-pro" style="display:block; text-align:center; text-decoration:none;">Solicitar Este Paquete →</a>
+      </div>
+
+      <!-- PAQUETE 3 -->
+      <div class="price-card" data-tier="premium">
+        <div class="price-tier">
+          <i class="fa-solid fa-crown"></i>
+          <span>EMBUDO PREMIUM</span>
+        </div>
+        <div class="price-target">Control total y crecimiento escalable corporativo</div>
+        <div class="price-amount">
+          <span class="currency">$</span>
+          <span class="number">14,500</span>
+          <span class="period">MXN</span>
+        </div>
+        <div class="price-payment">Pago único · Entrega en 3 semanas</div>
+        
+        <div class="price-for">
+          <strong>Ideal para:</strong> Franquicias locales, hospitales con especialistas, negocios maduros exigentes en finanzas.
+        </div>
+        
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> <strong>Toda la base de la Máquina de Ventas, más:</strong></li>
+          <li><i class="fa-solid fa-check"></i> <strong>Portal de Fidelización de Clientes:</strong> Los usuarios crean un perfil con Monedero e Historial Médico/Compras.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Descarga Financiera de Excel:</strong> Modulo que unifica reportes de ventas, costos e inventario activo en 1-clic.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Notificador Plus "Bi-Direccional":</strong> Automatización Premium para post-venta, envios recurrentes y encuestas de mejora WA.</li>
+          <li><i class="fa-solid fa-check"></i> Hasta 10 paginaciones profundas + Área Dinámica de Blog y SEO.</li>
+          <li><i class="fa-solid fa-check"></i> Integración robusta CRM Analytics con Google Workspace Tags.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Incluye 7 ocasiones VIP</strong> de soporte técnico de alto nivel.</li>
+        </ul>
+        
+        <div class="price-conditions">
+          <p><strong>Condiciones:</strong> 50% anticipo, 50% entrega. Incluye el onboarding para equipos robustos.</p>
+        </div>
+        
+        <div class="price-justify">
+          <strong>¿Por qué $14,500?</strong> Cualquier sistema de suscripción contable ronda los $15k anuales; esto lo adquieres una vez sin ataduras forzosas.
+        </div>
+        
+        <a href="https://wa.me/5215574834022?text=Hola,%20requiero%20el%20ecosistema%20EMBUDO%20PREMIUM%20para%20mi%20negocio." target="_blank" class="price-cta cta-premium" style="display:block; text-align:center; text-decoration:none;">Solicitar Este Paquete →</a>
+      </div>
+
+      <!-- PAQUETE 4 -->
+      <div class="price-card" data-tier="titan">
+        <div class="price-tier">
+          <i class="fa-solid fa-meteor"></i>
+          <span>TITANIUM — EXTREME</span>
+        </div>
+        <div class="price-target">Web App, Mini ERP a medida e E-Commerce Robusto</div>
+        <div class="price-amount">
+          <span class="currency">$</span>
+          <span class="number">25,000</span>
+          <span class="period">MXN+</span>
+        </div>
+        <div class="price-payment">Cotización personalizada · 4-6 semanas</div>
+        
+        <div class="price-for">
+          <strong>Ideal para:</strong> Cadenas retail fuertes, desarrollos muy personalizados de facturación e inteligencia financiera o e-commerce líder.
+        </div>
+        
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> <strong>Absolutamente todo el core del Embudo Premium, y además:</strong></li>
+          <li><i class="fa-solid fa-check"></i> <strong>Mini-ERP de Múltiples Empleados:</strong> Accesos distintos para tu equipo; autocalcula ventas por colaborador y asigna comisiones justas automáticamente.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>E-Commerce Proactivo:</strong> Si un comprador abandona su carrito en Stripe, lo hostigamos elegante y automáticamente al WA/Correo con su rebaja de cierre final.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Generador Sat Autónomo (Facturación):</strong> Sistema directo en portal para un auto-timbrado automático que tu cliente ingresa vía su recibo.</li>
+          <li><i class="fa-solid fa-check"></i> Modelado de bases de datos Cloud Premium sin latencia en la nube.</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Incluye 10 ocasiones</strong> de contingencia y upgrades de desarrollo.</li>
+        </ul>
+        
+        <div class="price-conditions">
+          <p><strong>Condiciones:</strong> 40% inicial y el resto contra entrega progresiva con reuniones corporativas consultivas.</p>
+        </div>
+        
+        <div class="price-justify">
+          <strong>¿Por qué $25,000+?</strong> Esto no es un WordPress, es software Enterprise React. Empresas cobran $70k o $100k+ por algo con facturación/ERP y tienda.
+        </div>
+        
+        <a href="https://wa.me/5215574834022?text=Hola,%20necesito%20cotizar%20un%20proyecto%20TITANIUM%20a%20medida." target="_blank" class="price-cta cta-titan" style="display:block; text-align:center; text-decoration:none;">Cotizar Este Nivel →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8: SERVICIOS MENSUALES ============ -->
+<section class="slide slide-monthly" id="slide-8">
+  <div class="slide-inner">
+    <div class="section-chip chip-gold"><i class="fa-solid fa-arrows-rotate"></i> PLANES OPCIONALES POST-ENTREGA</div>
+    <h2 class="sec-title">Cobertura <span class="gradient-text">Económica & Constante</span></h2>
+    <p class="sec-desc">Para un blindaje continuo; la inversión tecnológica más económica para no descuidar jamás tu sistema online (menor a $622).</p>
+    
+    <div class="monthly-grid">
+      <div class="monthly-card">
+        <div class="monthly-icon"><i class="fa-solid fa-ticket-alt"></i></div>
+        <h4>Ticket Express Único</h4>
+        <div class="monthly-price">$179 <span>MXN / ocasión</span></div>
+        <ul style="font-size: 0.9em;">
+          <li>Intervención técnica puntual y libre</li>
+          <li>Ajustes estéticos rápidos en código</li>
+          <li><em>Para cuando ya gastes tus boletos gratis de servicio</em></li>
+        </ul>
+      </div>
+      <div class="monthly-card">
+        <div class="monthly-icon"><i class="fa-solid fa-shield-heart"></i></div>
+        <h4>Plan Vitalidad</h4>
+        <div class="monthly-price">$290 <span>MXN / mes</span></div>
+        <ul style="font-size: 0.9em;">
+          <li>Monitoreo técnico anti-caídas 24/7</li>
+          <li>Dos cambios textuales en landing mensual</li>
+          <li><em>Otorga ahorro directo en no comprar Tickets</em></li>
+        </ul>
+      </div>
+      <div class="monthly-card">
+        <div class="monthly-icon"><i class="fa-solid fa-star"></i></div>
+        <h4>Reputación QR Defensivo</h4>
+        <div class="monthly-price">$399 <span>MXN / mes</span></div>
+        <ul style="font-size: 0.9em;">
+          <li>Código QR físico local de escudo (counter)</li>
+          <li>Filtrado automático de reseñas nocivas 1-3 ⭐</li>
+          <li><em>Incentivo de Google Ranking indirecto en tráfico local</em></li>
+        </ul>
+      </div>
+      <div class="monthly-card">
+        <div class="monthly-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+        <h4>Omnicanalidad Bot Abierta</h4>
+        <div class="monthly-price">$480 <span>MXN / mes</span></div>
+        <ul style="font-size: 0.9em;">
+          <li>Apertura ampliada en mensajes robóticos diarios</li>
+          <li>SMS y notificaciones de WhatsApp recordatorias</li>
+          <li><em>Obligatorio para consultorios/clínicas muy saturadas</em></li>
+        </ul>
+      </div>
+      <div class="monthly-card">
+        <div class="monthly-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+        <h4>Élite Growth + Soporte Full</h4>
+        <div class="monthly-price">$620 <span>MXN / mes</span></div>
+        <ul style="font-size: 0.9em;">
+          <li><strong>Soporte Ilimitado:</strong> 0$ en tickets extra de mant.</li>
+          <li>Exportación Semestral de Visitas del Tráfico Google</li>
+          <li><em>Modificaciones y banners comerciales a placer (1/mes)</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8.5: ARMA TU PAQUETE ============ -->
+<section class="slide slide-custom" id="slide-custom">
+  <div class="slide-inner">
+    <div class="section-chip chip-red"><i class="fa-solid fa-puzzle-piece"></i> ARMA TU ECOSISTEMA</div>
+    <h2 class="sec-title">Lista de Costos Individuales (Módulos <span class="gradient-text">A La Carta</span>)</h2>
+    <p class="sec-desc">Nuestros Paquetes 2, 3 y 4 incluyen descuentos hiper masivos por desarrollo global. Estos son los precios unitarios técnicos si desearas algo "Separado".</p>
+    
+    <div class="comp-table-wrap">
+      <table class="comp-table" style="font-size: 0.9rem;">
+        <thead>
+          <tr>
+            <th>Módulo Tecnológico (Desarrollo y API's)</th>
+            <th>Costo Individual MXN (Pago Único)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Diseño Multi-Page Frontend y Protocolos Security Web</strong></td><td>$3,500 MXN</td></tr>
+          <tr><td><strong>Carrito de Compras / Catálogo directo UX a WhatsApp</strong></td><td>$1,500 MXN</td></tr>
+          <tr><td><strong>Módulo Editor (Panel Libre de Textos, Colores, Ofertas)</strong></td><td>$2,000 MXN</td></tr>
+          <tr><td><strong>Módulo Backend Autenticación Usuarios Privado (Login)</strong></td><td>$2,500 MXN</td></tr>
+          <tr><td><strong>Plataforma Citas Live (Doble Sincronización + Pagos Directos en web)</strong></td><td>$4,500 MXN</td></tr>
+          <tr><td><strong>Módulo Fidelidad Corporativa Privada (Monedero, Rutas de Cliente)</strong></td><td>$4,000 MXN</td></tr>
+          <tr><td><strong>API Exportadora Transacciones & Stocks Administrativos (Excel)</strong></td><td>$1,500 MXN</td></tr>
+          <tr><td><strong>Integración de Bot de Disparos Bi-Direccional Automático SMS/WhatsApp</strong></td><td>$2,500 MXN</td></tr>
+          <tr><td><strong>Mini-ERP Staff Limitado (Cuentas empleadas y auto-cálculos de comisiones)</strong></td><td>$4,000 MXN</td></tr>
+          <tr><td><strong>Motor E-Commerce Avanzado React + Rescate Email "Carritos Abandonados"</strong></td><td>$5,000 MXN</td></tr>
+          <tr><td><strong>Construcción API de Timbrado Facturación Exclusiva Remota (PAC Libre)</strong></td><td>$5,000 MXN</td></tr>
+          <tr style="background: rgba(0, 0, 0, 0.4); font-weight: bold; color: var(--color-cyan);"><td>SUMATORIA AL COMPRAR POR PIEZAS ("Bajo Modelo a La Carta"):</td><td>> $36,000 MXN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div style="margin-top:25px; text-align:center; font-size: 1.1rem;">
+      <p>💡 <span style="font-style:italic;">Adquiriendo el Paquete Empresarial Premium (<strong>$14,500 MXN</strong>) logras una rebaja inalcanzable.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9: PROCESO ============ -->
+<section class="slide slide-process" id="slide-9">
+  <div class="slide-inner">
+    <div class="section-chip chip-cyan"><i class="fa-solid fa-route"></i> PROCESO</div>
+    <h2 class="sec-title">Así funciona <span class="gradient-text">trabajar con nosotros</span></h2>
+    
+    <div class="process-timeline">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Contacto y Diagnóstico</h4>
+          <p>Platicamos 20 min para entender tu negocio, tus servicios y tus clientes ideales. Te mostramos el demo de tu nicho.</p>
+          <div class="step-time">Día 0</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Anticipo y Producción</h4>
+          <p>Pagas el 50% por transferencia SPEI, efectivo o depósito. Tu proyecto entra a producción inmediata.</p>
+          <div class="step-time">Día 0</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Diseño y Desarrollo</h4>
+          <p>Construimos tu sistema de captación. Solo necesitamos tu logo, fotos y la descripción de tus servicios.</p>
+          <div class="step-time">Días 1-4</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Revisión y Ajustes</h4>
+          <p>Te mandamos la vista previa. Tú apruebas o solicitas cambios. Todo hasta que quedes 100% satisfecho.</p>
+          <div class="step-time">Día 5</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h4>¡En Vivo! — Liquidación</h4>
+          <p>Publicamos con tu dominio, te entregamos los accesos y tu negocio está en internet captando clientes.</p>
+          <div class="step-time">Día 6-10</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10: CIERRE ============ -->
+<section class="slide slide-close" id="slide-10">
+  <div class="close-glow"></div>
+  <div class="slide-inner">
+    <h2 class="close-title">¿Listo para tener un <em>sistema</em> que capte clientes <span class="gradient-text">mientras duermes?</span></h2>
+    <p class="close-sub">Tu competencia ya está en internet. Cada día sin presencia digital son clientes que se van con alguien más.</p>
+    
+    <div class="close-contact">
+      <div class="contact-line"><i class="fa-solid fa-globe"></i> <strong>Cobertura México y Colombia</strong></div>
+    </div>
+    
+    <div class="close-brand">
+      <div class="close-logo">GNOSIS</div>
+      <div class="close-tagline">WEB ENGINEERING — 2026</div>
+    </div>
+
+    <div class="close-values">
+      <span>🛡️ Seguridad</span>
+      <span>⚡ Rapidez</span>
+      <span>📊 Eficiencia</span>
+      <span>✅ 100% Cumplimiento</span>
+    </div>
+  </div>
+</section>
+
+<!-- NAV DOTS -->
+<nav class="slide-nav" id="slideNav">
+  <a href="#slide-1" class="dot active" data-tooltip="Portada"></a>
+  <a href="#slide-2" class="dot" data-tooltip="Nosotros"></a>
+  <a href="#slide-3" class="dot" data-tooltip="Servicios"></a>
+  <a href="#slide-4" class="dot" data-tooltip="Nichos"></a>
+  <a href="#slide-5" class="dot" data-tooltip="Competencia"></a>
+  <a href="#slide-6" class="dot" data-tooltip="Ventajas"></a>
+  <a href="#slide-7" class="dot" data-tooltip="Paquetes"></a>
+  <a href="#slide-8" class="dot" data-tooltip="Mensuales"></a>
+  <a href="#slide-custom" class="dot" data-tooltip="A la Carta"></a>
+  <a href="#slide-9" class="dot" data-tooltip="Proceso"></a>
+  <a href="#slide-10" class="dot" data-tooltip="Contacto"></a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
